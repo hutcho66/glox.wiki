@@ -1,0 +1,3354 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>ast: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/hutcho66/glox/src/pkg/ast/expression.go (100.0%)</option>
+				
+				<option value="file1">github.com/hutcho66/glox/src/pkg/ast/statement.go (100.0%)</option>
+				
+				<option value="file2">github.com/hutcho66/glox/src/pkg/interpreter/class.go (90.0%)</option>
+				
+				<option value="file3">github.com/hutcho66/glox/src/pkg/interpreter/control.go (100.0%)</option>
+				
+				<option value="file4">github.com/hutcho66/glox/src/pkg/interpreter/environment.go (100.0%)</option>
+				
+				<option value="file5">github.com/hutcho66/glox/src/pkg/interpreter/function.go (95.5%)</option>
+				
+				<option value="file6">github.com/hutcho66/glox/src/pkg/interpreter/instance.go (87.5%)</option>
+				
+				<option value="file7">github.com/hutcho66/glox/src/pkg/interpreter/interpreter.go (87.0%)</option>
+				
+				<option value="file8">github.com/hutcho66/glox/src/pkg/interpreter/natives.go (84.2%)</option>
+				
+				<option value="file9">github.com/hutcho66/glox/src/pkg/lox_error/error.go (72.0%)</option>
+				
+				<option value="file10">github.com/hutcho66/glox/src/pkg/parser/parser.go (96.4%)</option>
+				
+				<option value="file11">github.com/hutcho66/glox/src/pkg/resolver/resolver.go (92.0%)</option>
+				
+				<option value="file12">github.com/hutcho66/glox/src/pkg/scanner/scanner.go (95.7%)</option>
+				
+				<option value="file13">github.com/hutcho66/glox/src/pkg/token/keywords.go (100.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package ast
+
+import (
+        "github.com/hutcho66/glox/src/pkg/token"
+)
+
+type Expression interface {
+        Accept(ExpressionVisitor) any
+}
+
+type ExpressionVisitor interface {
+        VisitBinaryExpression(*BinaryExpression) any
+        VisitTernaryExpression(*TernaryExpression) any
+        VisitLogicalExpression(*LogicalExpression) any
+        VisitGroupedExpression(*GroupingExpression) any
+        VisitUnaryExpression(*UnaryExpression) any
+        VisitLiteralExpression(*LiteralExpression) any
+        VisitVariableExpression(*VariableExpression) any
+        VisitAssignmentExpression(*AssignmentExpression) any
+        VisitCallExpression(*CallExpression) any
+        VisitLambdaExpression(*LambdaExpression) any
+        VisitSequenceExpression(*SequenceExpression) any
+        VisitArrayExpression(*ArrayExpression) any
+        VisitMapExpression(*MapExpression) any
+        VisitIndexExpression(*IndexExpression) any
+        VisitIndexedAssignmentExpression(*IndexedAssignmentExpression) any
+        VisitGetExpression(*GetExpression) any
+        VisitSetExpression(*SetExpression) any
+        VisitThisExpression(*ThisExpression) any
+        VisitSuperGetExpression(*SuperGetExpression) any
+        VisitSuperSetExpression(*SuperSetExpression) any
+}
+
+type BinaryExpression struct {
+        Left, Right Expression
+        Operator    *token.Token
+}
+
+func (b *BinaryExpression) Accept(v ExpressionVisitor) any <span class="cov8" title="1">{
+        return v.VisitBinaryExpression(b)
+}</span>
+
+type TernaryExpression struct {
+        Condition, Consequence, Alternative Expression
+        Operator                            *token.Token
+}
+
+func (e *TernaryExpression) Accept(v ExpressionVisitor) any <span class="cov8" title="1">{
+        return v.VisitTernaryExpression(e)
+}</span>
+
+type LogicalExpression struct {
+        Left, Right Expression
+        Operator    *token.Token
+}
+
+func (b *LogicalExpression) Accept(v ExpressionVisitor) any <span class="cov8" title="1">{
+        return v.VisitLogicalExpression(b)
+}</span>
+
+type UnaryExpression struct {
+        Expr     Expression
+        Operator *token.Token
+}
+
+func (u *UnaryExpression) Accept(v ExpressionVisitor) any <span class="cov8" title="1">{
+        return v.VisitUnaryExpression(u)
+}</span>
+
+type GroupingExpression struct {
+        Expr Expression
+}
+
+func (g *GroupingExpression) Accept(v ExpressionVisitor) any <span class="cov8" title="1">{
+        return v.VisitGroupedExpression(g)
+}</span>
+
+type LiteralExpression struct {
+        Value any
+}
+
+func (l *LiteralExpression) Accept(v ExpressionVisitor) any <span class="cov8" title="1">{
+        return v.VisitLiteralExpression(l)
+}</span>
+
+type VariableExpression struct {
+        Name *token.Token
+}
+
+func (e *VariableExpression) Accept(v ExpressionVisitor) any <span class="cov8" title="1">{
+        return v.VisitVariableExpression(e)
+}</span>
+
+type AssignmentExpression struct {
+        Name  *token.Token
+        Value Expression
+}
+
+func (e *AssignmentExpression) Accept(v ExpressionVisitor) any <span class="cov8" title="1">{
+        return v.VisitAssignmentExpression(e)
+}</span>
+
+type IndexedAssignmentExpression struct {
+        Left  *IndexExpression
+        Value Expression
+}
+
+func (e *IndexedAssignmentExpression) Accept(v ExpressionVisitor) any <span class="cov8" title="1">{
+        return v.VisitIndexedAssignmentExpression(e)
+}</span>
+
+type CallExpression struct {
+        Callee       Expression
+        Arguments    []Expression
+        ClosingParen *token.Token
+}
+
+func (e *CallExpression) Accept(v ExpressionVisitor) any <span class="cov8" title="1">{
+        return v.VisitCallExpression(e)
+}</span>
+
+type LambdaExpression struct {
+        Operator *token.Token
+        Function *FunctionStatement
+}
+
+func (e *LambdaExpression) Accept(v ExpressionVisitor) any <span class="cov8" title="1">{
+        return v.VisitLambdaExpression(e)
+}</span>
+
+type SequenceExpression struct {
+        Items []Expression
+}
+
+func (e *SequenceExpression) Accept(v ExpressionVisitor) any <span class="cov8" title="1">{
+        return v.VisitSequenceExpression(e)
+}</span>
+
+type ArrayExpression struct {
+        Items []Expression
+}
+
+func (e *ArrayExpression) Accept(v ExpressionVisitor) any <span class="cov8" title="1">{
+        return v.VisitArrayExpression(e)
+}</span>
+
+type MapExpression struct {
+        OpeningBrace *token.Token
+        Keys         []Expression
+        Values       []Expression
+}
+
+func (e *MapExpression) Accept(v ExpressionVisitor) any <span class="cov8" title="1">{
+        return v.VisitMapExpression(e)
+}</span>
+
+type IndexExpression struct {
+        Object         Expression
+        LeftIndex      Expression
+        RightIndex     Expression
+        ClosingBracket *token.Token
+}
+
+func (e *IndexExpression) Accept(v ExpressionVisitor) any <span class="cov8" title="1">{
+        return v.VisitIndexExpression(e)
+}</span>
+
+type GetExpression struct {
+        Object Expression
+        Name   *token.Token
+}
+
+func (e *GetExpression) Accept(v ExpressionVisitor) any <span class="cov8" title="1">{
+        return v.VisitGetExpression(e)
+}</span>
+
+type SetExpression struct {
+        Object, Value Expression
+        Name          *token.Token
+}
+
+func (e *SetExpression) Accept(v ExpressionVisitor) any <span class="cov8" title="1">{
+        return v.VisitSetExpression(e)
+}</span>
+
+type ThisExpression struct {
+        Keyword *token.Token
+}
+
+func (e *ThisExpression) Accept(v ExpressionVisitor) any <span class="cov8" title="1">{
+        return v.VisitThisExpression(e)
+}</span>
+
+type SuperGetExpression struct {
+        Keyword, Method *token.Token
+}
+
+func (e *SuperGetExpression) Accept(v ExpressionVisitor) any <span class="cov8" title="1">{
+        return v.VisitSuperGetExpression(e)
+}</span>
+
+type SuperSetExpression struct {
+        Keyword, Method *token.Token
+        Value           Expression
+}
+
+func (e *SuperSetExpression) Accept(v ExpressionVisitor) any <span class="cov8" title="1">{
+        return v.VisitSuperSetExpression(e)
+}</span>
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package ast
+
+import (
+        "github.com/hutcho66/glox/src/pkg/token"
+)
+
+type Statement interface {
+        Accept(StatementVisitor)
+}
+
+type StatementVisitor interface {
+        VisitExpressionStatement(*ExpressionStatement)
+        VisitVarStatement(*VarStatement)
+        VisitBlockStatement(*BlockStatement)
+        VisitIfStatement(*IfStatement)
+        VisitLoopStatement(*LoopStatement)
+        VisitForEachStatement(*ForEachStatement)
+        VisitFunctionStatement(*FunctionStatement)
+        VisitReturnStatement(*ReturnStatement)
+        VisitBreakStatement(*BreakStatement)
+        VisitContinueStatement(*ContinueStatement)
+        VisitClassStatement(*ClassStatement)
+}
+
+type ExpressionStatement struct {
+        Expr Expression
+}
+
+func (s *ExpressionStatement) Accept(v StatementVisitor) <span class="cov8" title="1">{
+        v.VisitExpressionStatement(s)
+}</span>
+
+type VarStatement struct {
+        Name        *token.Token
+        Initializer Expression
+}
+
+func (s *VarStatement) Accept(v StatementVisitor) <span class="cov8" title="1">{
+        v.VisitVarStatement(s)
+}</span>
+
+type BlockStatement struct {
+        Statements []Statement
+}
+
+func (s *BlockStatement) Accept(v StatementVisitor) <span class="cov8" title="1">{
+        v.VisitBlockStatement(s)
+}</span>
+
+type IfStatement struct {
+        Condition                Expression
+        Consequence, Alternative Statement
+}
+
+func (s *IfStatement) Accept(v StatementVisitor) <span class="cov8" title="1">{
+        v.VisitIfStatement(s)
+}</span>
+
+type LoopStatement struct {
+        Condition Expression
+        Body      Statement
+        Increment Expression
+}
+
+func (s *LoopStatement) Accept(v StatementVisitor) <span class="cov8" title="1">{
+        v.VisitLoopStatement(s)
+}</span>
+
+type ForEachStatement struct {
+        VariableName *token.Token
+        Array        Expression
+        Body         Statement
+}
+
+func (s *ForEachStatement) Accept(v StatementVisitor) <span class="cov8" title="1">{
+        v.VisitForEachStatement(s)
+}</span>
+
+type MethodType int
+
+const (
+        NOT_METHOD = iota
+        NORMAL_METHOD
+        STATIC_METHOD
+        GETTER_METHOD
+        SETTER_METHOD
+)
+
+type FunctionStatement struct {
+        Name   *token.Token
+        Params []*token.Token
+        Body   []Statement
+        Kind   MethodType
+}
+
+func (s *FunctionStatement) Accept(v StatementVisitor) <span class="cov8" title="1">{
+        v.VisitFunctionStatement(s)
+}</span>
+
+type ReturnStatement struct {
+        Keyword *token.Token
+        Value   Expression
+}
+
+func (s *ReturnStatement) Accept(v StatementVisitor) <span class="cov8" title="1">{
+        v.VisitReturnStatement(s)
+}</span>
+
+type BreakStatement struct {
+        Keyword *token.Token
+}
+
+func (s *BreakStatement) Accept(v StatementVisitor) <span class="cov8" title="1">{
+        v.VisitBreakStatement(s)
+}</span>
+
+type ContinueStatement struct {
+        Keyword *token.Token
+}
+
+func (s *ContinueStatement) Accept(v StatementVisitor) <span class="cov8" title="1">{
+        v.VisitContinueStatement(s)
+}</span>
+
+type ClassStatement struct {
+        Name       *token.Token
+        Methods    []*FunctionStatement
+        Superclass *VariableExpression
+}
+
+func (s *ClassStatement) Accept(v StatementVisitor) <span class="cov8" title="1">{
+        v.VisitClassStatement(s)
+}</span>
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package interpreter
+
+import (
+        "errors"
+
+        "github.com/hutcho66/glox/src/pkg/ast"
+        "github.com/hutcho66/glox/src/pkg/token"
+)
+
+type LoxClass struct {
+        Name    string
+        Methods map[string]*LoxFunction
+        Super   *LoxClass
+}
+
+func (c LoxClass) Arity() int <span class="cov8" title="1">{
+        initializer := c.findMethod("init")
+        if initializer == nil </span><span class="cov8" title="1">{
+                return 0
+        }</span>
+
+        <span class="cov8" title="1">return initializer.Arity()</span>
+}
+
+func (c *LoxClass) Call(interpreter *Interpreter, arguments []any) (any, error) <span class="cov8" title="1">{
+        instance := NewLoxInstance(c)
+
+        initializer := c.findMethod("init")
+        if initializer != nil </span><span class="cov8" title="1">{
+                initializer.bind(instance).Call(interpreter, arguments)
+        }</span>
+
+        <span class="cov8" title="1">return instance, nil</span>
+}
+
+func (c *LoxClass) findMethod(name string) *LoxFunction <span class="cov8" title="1">{
+        if method, ok := c.Methods[name]; ok </span><span class="cov8" title="1">{
+                return method
+        }</span>
+
+        <span class="cov8" title="1">if c.Super != nil </span><span class="cov8" title="1">{
+                return c.Super.findMethod(name)
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (c *LoxClass) get(name *token.Token) (any, error) <span class="cov8" title="1">{
+
+        method := c.findMethod(name.Lexeme)
+
+        if method == nil || method.declaration.Kind != ast.STATIC_METHOD </span><span class="cov0" title="0">{
+                return nil, errors.New("Undefined property '" + name.Lexeme + "'.")
+        }</span>
+
+        <span class="cov8" title="1">if method.declaration.Kind != ast.STATIC_METHOD </span><span class="cov0" title="0">{
+                return nil, errors.New("Cannot call non-static method '" + name.Lexeme + "' directly on class.")
+        }</span>
+
+        <span class="cov8" title="1">return method.bind(c), nil</span>
+
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package interpreter
+
+type ControlType string
+
+const (
+        RETURN   ControlType = "RETURN"
+        BREAK                = "BREAK"
+        CONTINUE             = "CONTINUE"
+)
+
+type LoxControl struct {
+        controlType ControlType
+        value       any
+}
+
+func LoxReturn(value any) *LoxControl <span class="cov8" title="1">{
+        return &amp;LoxControl{controlType: RETURN, value: value}
+}</span>
+
+var LoxBreak = &amp;LoxControl{controlType: BREAK}
+
+var LoxContinue = &amp;LoxControl{controlType: CONTINUE}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package interpreter
+
+import (
+        "github.com/hutcho66/glox/src/pkg/token"
+)
+
+type Environment struct {
+        enclosing *Environment
+        values    map[string]any
+}
+
+func NewEnvironment() *Environment <span class="cov8" title="1">{
+        return &amp;Environment{
+                enclosing: nil,
+                values:    map[string]any{},
+        }
+}</span>
+
+func NewEnclosingEnvironment(enclosing *Environment) *Environment <span class="cov8" title="1">{
+        return &amp;Environment{
+                enclosing: enclosing,
+                values:    map[string]any{},
+        }
+}</span>
+
+func (e *Environment) get(name *token.Token) (any, bool) <span class="cov8" title="1">{
+        val, ok := e.values[name.Lexeme]
+        return val, ok
+}</span>
+
+func (e *Environment) getAt(distance int, name string) any <span class="cov8" title="1">{
+        return e.ancestor(distance).values[name]
+}</span>
+
+func (e *Environment) ancestor(distance int) *Environment <span class="cov8" title="1">{
+        environment := e
+        for i := 0; i &lt; distance; i++ </span><span class="cov8" title="1">{
+                environment = environment.enclosing
+        }</span>
+
+        <span class="cov8" title="1">return environment</span>
+}
+
+func (e *Environment) define(name string, value any) <span class="cov8" title="1">{
+        e.values[name] = value
+}</span>
+
+func (e *Environment) assign(name *token.Token, value any) <span class="cov8" title="1">{
+        e.values[name.Lexeme] = value
+}</span>
+
+func (e *Environment) assignAt(distance int, name *token.Token, value any) <span class="cov8" title="1">{
+        e.ancestor(distance).values[name.Lexeme] = value
+}</span>
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package interpreter
+
+import "github.com/hutcho66/glox/src/pkg/ast"
+
+type LoxFunction struct {
+        declaration   *ast.FunctionStatement
+        closure       *Environment
+        isInitializer bool
+}
+
+func (f *LoxFunction) Call(interpreter *Interpreter, arguments []any) (returnValue any, err error) <span class="cov8" title="1">{
+        enclosingEnvironment := interpreter.environment
+        environment := NewEnclosingEnvironment(f.closure)
+
+        defer func() </span><span class="cov8" title="1">{
+                if val := recover(); val != nil </span><span class="cov8" title="1">{
+                        rv, ok := val.(*LoxControl)
+                        if !ok || rv.controlType != RETURN </span><span class="cov0" title="0">{
+                                // repanic
+                                panic(val)</span>
+                        }
+
+                        <span class="cov8" title="1">if f.isInitializer </span><span class="cov8" title="1">{
+                                returnValue = f.closure.getAt(0, "this")
+                        }</span> else<span class="cov8" title="1"> {
+                                returnValue = rv.value
+                        }</span>
+
+                        <span class="cov8" title="1">interpreter.environment = enclosingEnvironment
+                        return</span>
+                }
+        }()
+
+        <span class="cov8" title="1">for i, param := range f.declaration.Params </span><span class="cov8" title="1">{
+                environment.define(param.Lexeme, arguments[i])
+        }</span>
+
+        <span class="cov8" title="1">interpreter.executeBlock(f.declaration.Body, environment)
+
+        if f.isInitializer </span><span class="cov8" title="1">{
+                return f.closure.getAt(0, "this"), nil
+        }</span>
+
+        <span class="cov8" title="1">return nil, nil</span>
+}
+
+func (f LoxFunction) Arity() int <span class="cov8" title="1">{
+        return len(f.declaration.Params)
+}</span>
+
+func (f *LoxFunction) bind(instance LoxObject) *LoxFunction <span class="cov8" title="1">{
+        environment := NewEnclosingEnvironment(f.closure)
+        environment.define("this", instance)
+        return &amp;LoxFunction{f.declaration, environment, f.isInitializer}
+}</span>
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package interpreter
+
+import (
+        "errors"
+
+        "github.com/hutcho66/glox/src/pkg/token"
+)
+
+type LoxInstance struct {
+        Class  *LoxClass
+        Fields map[string]any
+}
+
+func NewLoxInstance(class *LoxClass) *LoxInstance <span class="cov8" title="1">{
+        return &amp;LoxInstance{
+                Class:  class,
+                Fields: make(map[string]any),
+        }
+}</span>
+
+func (i *LoxInstance) get(name *token.Token) (any, error) <span class="cov8" title="1">{
+        if field, ok := i.Fields[name.Lexeme]; ok </span><span class="cov8" title="1">{
+                return field, nil
+        }</span>
+
+        <span class="cov8" title="1">method := i.Class.findMethod(name.Lexeme)
+        if method != nil </span><span class="cov8" title="1">{
+                return method.bind(i), nil
+        }</span>
+
+        <span class="cov0" title="0">return nil, errors.New("Undefined property '" + name.Lexeme + "'.")</span>
+}
+
+func (i *LoxInstance) set(name *token.Token, value any) <span class="cov8" title="1">{
+        i.Fields[name.Lexeme] = value
+}</span>
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package interpreter
+
+import (
+        "errors"
+        "fmt"
+        "hash/fnv"
+        "strconv"
+        "strings"
+
+        "github.com/hutcho66/glox/src/pkg/ast"
+        "github.com/hutcho66/glox/src/pkg/lox_error"
+        "github.com/hutcho66/glox/src/pkg/token"
+)
+
+type Interpreter struct {
+        errors      *lox_error.LoxErrors
+        globals     *Environment
+        environment *Environment
+        locals      map[ast.Expression]int
+}
+
+func NewInterpreter(errors *lox_error.LoxErrors) *Interpreter <span class="cov8" title="1">{
+        globals := NewEnvironment()
+
+        // add native functions
+        for _, fn := range Natives </span><span class="cov8" title="1">{
+                globals.define(fn.Name(), fn)
+        }</span>
+
+        <span class="cov8" title="1">return &amp;Interpreter{
+                errors:      errors,
+                globals:     globals,
+                environment: globals,
+                locals:      make(map[ast.Expression]int),
+        }</span>
+}
+
+func (i *Interpreter) Interpret(statements []ast.Statement) (value any, ok bool) <span class="cov8" title="1">{
+        defer func() </span><span class="cov8" title="1">{
+                // catch any errors
+                if err := recover(); err != nil </span><span class="cov8" title="1">{
+                        ok = false
+                        return
+                }</span>
+        }()
+
+        <span class="cov8" title="1">for idx, s := range statements </span><span class="cov8" title="1">{
+                if len(statements) &gt;= 1 &amp;&amp; idx == len(statements)-1 </span><span class="cov8" title="1">{
+                        if es, ok := s.(*ast.ExpressionStatement); ok </span><span class="cov8" title="1">{
+                                // if the last statement is an expression statement, return its value
+                                return i.executeFinalExpressionStatement(es)
+                        }</span> else<span class="cov0" title="0"> {
+                                // execute as normal if not expression statement
+                                i.execute(s)
+                        }</span>
+                } else<span class="cov8" title="1"> {
+                        i.execute(s)
+                }</span>
+        }
+
+        // last statement is not expression statement, so has no return value
+        <span class="cov0" title="0">return nil, false</span>
+}
+
+func (i *Interpreter) Resolve(expression ast.Expression, depth int) <span class="cov8" title="1">{
+        i.locals[expression] = depth
+}</span>
+
+func (i *Interpreter) execute(s ast.Statement) (ok bool) <span class="cov8" title="1">{
+        s.Accept(i)
+        return true
+}</span>
+
+func (i *Interpreter) executeFinalExpressionStatement(s *ast.ExpressionStatement) (result any, ok bool) <span class="cov8" title="1">{
+        // instead of using ExpressionStatement visitor which returns nil,
+        // visit the Expression itself
+        return s.Expr.Accept(i), true
+}</span>
+
+func (i *Interpreter) executeBlock(s []ast.Statement, environment *Environment) <span class="cov8" title="1">{
+        previous := i.environment
+        i.environment = environment
+
+        for _, statement := range s </span><span class="cov8" title="1">{
+                if ok := i.execute(statement); !ok </span><span class="cov0" title="0">{
+                        // if statement didn't parse, end execution here
+                        i.environment = previous
+                        return
+                }</span>
+        }
+
+        <span class="cov8" title="1">i.environment = previous</span>
+}
+
+func (i *Interpreter) VisitBlockStatement(s *ast.BlockStatement) <span class="cov8" title="1">{
+        i.executeBlock(s.Statements, NewEnclosingEnvironment(i.environment))
+}</span>
+
+func (i *Interpreter) VisitExpressionStatement(s *ast.ExpressionStatement) <span class="cov8" title="1">{
+        i.evaluate(s.Expr)
+}</span>
+
+func (i *Interpreter) VisitIfStatement(s *ast.IfStatement) <span class="cov8" title="1">{
+        conditionResult := i.evaluate(s.Condition)
+        if isTruthy(conditionResult) </span><span class="cov8" title="1">{
+                i.execute(s.Consequence)
+        }</span> else<span class="cov8" title="1"> if s.Alternative != nil </span><span class="cov8" title="1">{
+                i.execute(s.Alternative)
+        }</span>
+}
+
+func (i *Interpreter) VisitLoopStatement(s *ast.LoopStatement) <span class="cov8" title="1">{
+        environment := i.environment
+
+        // catch break statement
+        defer func() </span><span class="cov8" title="1">{
+                if val := recover(); val != nil </span><span class="cov8" title="1">{
+                        if val != LoxBreak </span><span class="cov0" title="0">{
+                                // repanic - not a break statement
+                                panic(val)</span>
+                        }
+
+                        // this is necessary because break is usually called inside a block
+                        // and this panic will stop that block exiting properly
+                        <span class="cov8" title="1">i.environment = environment</span>
+                }
+        }()
+
+        <span class="cov8" title="1">for isTruthy(i.evaluate(s.Condition)) </span><span class="cov8" title="1">{
+                // this needs to be pushed to a function so that
+                // panic-defer works with continue statements
+                i.executeLoopBody(s.Body, s.Increment)
+        }</span>
+}
+
+func (i *Interpreter) VisitForEachStatement(s *ast.ForEachStatement) <span class="cov8" title="1">{
+        outerEnvironment := i.environment
+
+        // catch break statement
+        defer func() </span><span class="cov8" title="1">{
+                if val := recover(); val != nil </span><span class="cov0" title="0">{
+                        if val != LoxBreak </span><span class="cov0" title="0">{
+                                // repanic - not a break statement
+                                panic(val)</span>
+                        }
+
+                        // this is necessary because break is usually called inside a block
+                        // and this panic will stop that block exiting properly
+                        <span class="cov0" title="0">i.environment = outerEnvironment</span>
+                }
+        }()
+
+        // retrieve the array, it must exists in the outer scope
+        <span class="cov8" title="1">a := i.evaluate(s.Array)
+        array, ok := a.(LoxArray)
+        if !ok </span><span class="cov0" title="0">{
+                panic(i.errors.RuntimeError(s.VariableName, "for-of loops are only valid on arrays"))</span>
+        }
+        <span class="cov8" title="1">if len(array) == 0 </span><span class="cov8" title="1">{
+                return
+        }</span>
+
+        // start a new scope and create the loop variable, initialized to first element of array
+        <span class="cov8" title="1">i.environment = NewEnclosingEnvironment(i.environment)
+        loop_position := 0
+        i.environment.define(s.VariableName.Lexeme, array[loop_position])
+
+        // loop through array
+        for </span><span class="cov8" title="1">{
+                // execute the loop
+                i.executeLoopBody(s.Body, nil)
+
+                // reassign loop variable to next element of array
+                loop_position += 1
+                if loop_position &lt; len(array) </span><span class="cov8" title="1">{
+                        i.environment.assign(s.VariableName, array[loop_position])
+                }</span> else<span class="cov8" title="1"> {
+                        // exit loop, all done
+                        break</span>
+                }
+        }
+
+        // restore environment
+        <span class="cov8" title="1">i.environment = outerEnvironment</span>
+}
+
+func (i *Interpreter) executeLoopBody(body ast.Statement, increment ast.Expression) <span class="cov8" title="1">{
+        environment := i.environment
+
+        // catch any continue statement - this will only end current loop iteration
+        defer func() </span><span class="cov8" title="1">{
+                if val := recover(); val != nil </span><span class="cov8" title="1">{
+                        if val != LoxContinue </span><span class="cov8" title="1">{
+                                // repanic - not a continue statement
+                                panic(val)</span>
+                        }
+
+                        // this is necessary because break is usually called inside a block
+                        // and this panic will stop that block exiting properly
+                        <span class="cov8" title="1">i.environment = environment
+
+                        // ensure increment is run after continue
+                        if increment != nil </span><span class="cov8" title="1">{
+                                i.evaluate(increment)
+                        }</span>
+                }
+        }()
+
+        <span class="cov8" title="1">i.execute(body)
+        if increment != nil </span><span class="cov8" title="1">{
+                i.evaluate(increment)
+        }</span>
+}
+
+func (i *Interpreter) VisitVarStatement(s *ast.VarStatement) <span class="cov8" title="1">{
+        var value any = nil
+
+        if s.Initializer != nil </span><span class="cov8" title="1">{
+                value = i.evaluate(s.Initializer)
+        }</span>
+
+        <span class="cov8" title="1">i.environment.define(s.Name.Lexeme, value)</span>
+}
+
+func (i *Interpreter) VisitFunctionStatement(s *ast.FunctionStatement) <span class="cov8" title="1">{
+        function := &amp;LoxFunction{declaration: s, closure: i.environment}
+        i.environment.define(s.Name.Lexeme, function)
+}</span>
+
+func (i *Interpreter) VisitClassStatement(s *ast.ClassStatement) <span class="cov8" title="1">{
+        var superclass *LoxClass = nil
+        if s.Superclass != nil </span><span class="cov8" title="1">{
+                value := i.evaluate(s.Superclass)
+
+                var ok bool
+                superclass, ok = value.(*LoxClass)
+                if !ok </span><span class="cov0" title="0">{
+                        panic(i.errors.RuntimeError(s.Superclass.Name, "Superclass must be a class."))</span>
+                }
+        }
+
+        <span class="cov8" title="1">i.environment.define(s.Name.Lexeme, nil)
+
+        if superclass != nil </span><span class="cov8" title="1">{
+                i.environment = NewEnclosingEnvironment(i.environment)
+                i.environment.define("super", superclass)
+        }</span>
+
+        <span class="cov8" title="1">methods := map[string]*LoxFunction{}
+        for _, method := range s.Methods </span><span class="cov8" title="1">{
+                function := &amp;LoxFunction{method, i.environment, method.Name.Lexeme == "init"}
+                methods[method.Name.Lexeme] = function
+        }</span>
+
+        <span class="cov8" title="1">class := &amp;LoxClass{Name: s.Name.Lexeme, Methods: methods, Super: superclass}
+
+        if superclass != nil </span><span class="cov8" title="1">{
+                i.environment = i.environment.enclosing
+        }</span>
+
+        <span class="cov8" title="1">i.environment.assign(s.Name, class)</span>
+}
+
+func (i *Interpreter) VisitReturnStatement(s *ast.ReturnStatement) <span class="cov8" title="1">{
+        var value any = nil
+        if s.Value != nil </span><span class="cov8" title="1">{
+                value = i.evaluate(s.Value)
+        }</span>
+
+        // Using panic to wind back call stack
+        <span class="cov8" title="1">panic(LoxReturn(value))</span>
+}
+
+func (i *Interpreter) VisitBreakStatement(s *ast.BreakStatement) <span class="cov8" title="1">{
+        // Using panic to wind back call stack
+        panic(LoxBreak)</span>
+}
+
+func (i *Interpreter) VisitContinueStatement(s *ast.ContinueStatement) <span class="cov8" title="1">{
+        // Using panic to wind back call stack
+        panic(LoxContinue)</span>
+}
+
+func (i *Interpreter) evaluate(e ast.Expression) any <span class="cov8" title="1">{
+        return e.Accept(i)
+}</span>
+
+func (i *Interpreter) VisitTernaryExpression(e *ast.TernaryExpression) any <span class="cov8" title="1">{
+        condition := i.evaluate(e.Condition)
+
+        if isTruthy(condition) </span><span class="cov8" title="1">{
+                return i.evaluate(e.Consequence)
+        }</span> else<span class="cov8" title="1"> {
+                return i.evaluate(e.Alternative)
+        }</span>
+}
+
+func (i *Interpreter) VisitAssignmentExpression(e *ast.AssignmentExpression) any <span class="cov8" title="1">{
+        value := i.evaluate(e.Value)
+
+        distance, ok := i.locals[e]
+        if ok </span><span class="cov8" title="1">{
+                i.environment.assignAt(distance, e.Name, value)
+        }</span> else<span class="cov8" title="1"> {
+                i.globals.assign(e.Name, value)
+        }</span>
+
+        <span class="cov8" title="1">return value</span>
+}
+
+func (i *Interpreter) VisitVariableExpression(e *ast.VariableExpression) any <span class="cov8" title="1">{
+        return i.lookupVariable(e.Name, e)
+}</span>
+
+func (*Interpreter) VisitLiteralExpression(le *ast.LiteralExpression) any <span class="cov8" title="1">{
+        return le.Value
+}</span>
+
+func (i *Interpreter) VisitGroupedExpression(ge *ast.GroupingExpression) any <span class="cov8" title="1">{
+        return i.evaluate(ge.Expr)
+}</span>
+
+func (i *Interpreter) VisitSequenceExpression(e *ast.SequenceExpression) any <span class="cov8" title="1">{
+        // evaluate all items but only return final one
+        var result any
+        for _, item := range e.Items </span><span class="cov8" title="1">{
+                result = i.evaluate(item)
+        }</span>
+
+        <span class="cov8" title="1">return result</span>
+}
+
+func (i *Interpreter) VisitArrayExpression(e *ast.ArrayExpression) any <span class="cov8" title="1">{
+        // represent arrays by slices of any
+        array := make(LoxArray, len(e.Items))
+        for idx, item := range e.Items </span><span class="cov8" title="1">{
+                array[idx] = i.evaluate(item)
+        }</span>
+
+        <span class="cov8" title="1">return array</span>
+}
+
+func (i *Interpreter) VisitMapExpression(e *ast.MapExpression) any <span class="cov8" title="1">{
+        m := make(LoxMap, len(e.Keys))
+        for idx := range e.Keys </span><span class="cov8" title="1">{
+                key, isString := i.evaluate(e.Keys[idx]).(string)
+                if !isString </span><span class="cov0" title="0">{
+                        panic(i.errors.RuntimeError(e.OpeningBrace, "map keys must be strings"))</span>
+                }
+                <span class="cov8" title="1">hash := Hash(key)
+                value := i.evaluate(e.Values[idx])
+
+                m[hash] = MapPair{Key: key, Value: value}</span>
+        }
+
+        <span class="cov8" title="1">return m</span>
+}
+
+func (i *Interpreter) VisitGetExpression(e *ast.GetExpression) any <span class="cov8" title="1">{
+        object := i.evaluate(e.Object)
+        if instance, ok := object.(LoxObject); ok </span><span class="cov8" title="1">{
+                property, err := instance.get(e.Name)
+                if err != nil </span><span class="cov0" title="0">{
+                        panic(i.errors.RuntimeError(e.Name, err.Error()))</span>
+                }
+
+                // if field is a getter method, call it immediately
+                <span class="cov8" title="1">if method, ok := property.(*LoxFunction); ok </span><span class="cov8" title="1">{
+                        if method.declaration.Kind == ast.GETTER_METHOD </span><span class="cov8" title="1">{
+                                value, err := method.Call(i, []any{})
+                                if err != nil </span><span class="cov0" title="0">{
+                                        panic(i.errors.RuntimeError(e.Name, err.Error()))</span>
+                                }
+
+                                <span class="cov8" title="1">return value</span>
+                        }
+                }
+
+                // not a getter method, simple return the property
+                <span class="cov8" title="1">return property</span>
+        }
+
+        <span class="cov0" title="0">panic(i.errors.RuntimeError(e.Name, "Only instances have properties."))</span>
+}
+
+func (i *Interpreter) VisitSetExpression(e *ast.SetExpression) any <span class="cov8" title="1">{
+        object := i.evaluate(e.Object)
+        if instance, ok := object.(*LoxInstance); ok </span><span class="cov8" title="1">{
+                value := i.evaluate(e.Value)
+
+                // check if name refers to a setter
+                method := instance.Class.findMethod(e.Name.Lexeme)
+                if method != nil &amp;&amp; method.declaration.Kind == ast.SETTER_METHOD </span><span class="cov8" title="1">{
+                        // bind and call setter method with value
+                        boundMethod := method.bind(instance)
+                        _, err := boundMethod.Call(i, []any{value})
+                        if err != nil </span><span class="cov0" title="0">{
+                                panic(i.errors.RuntimeError(e.Name, err.Error()))</span>
+                        }
+
+                } else<span class="cov8" title="1"> {
+                        instance.set(e.Name, value)
+                }</span>
+
+                <span class="cov8" title="1">return value</span>
+        }
+
+        <span class="cov0" title="0">panic(i.errors.RuntimeError(e.Name, "Can only set fields on instances."))</span>
+}
+
+func (i *Interpreter) VisitThisExpression(e *ast.ThisExpression) any <span class="cov8" title="1">{
+        return i.lookupVariable(e.Keyword, e)
+}</span>
+
+func (i *Interpreter) VisitSuperGetExpression(e *ast.SuperGetExpression) any <span class="cov8" title="1">{
+        distance := i.locals[e]
+        superclass := i.environment.getAt(distance, "super")
+        sc := superclass.(*LoxClass)
+        object := i.environment.getAt(distance-1, "this").(LoxObject)
+        method := sc.findMethod(e.Method.Lexeme)
+
+        if method == nil </span><span class="cov0" title="0">{
+                panic(i.errors.RuntimeError(e.Method, "Undefined property '"+e.Method.Lexeme+"'."))</span>
+        }
+
+        // if field is a getter method, call it immediately
+        <span class="cov8" title="1">if method.declaration.Kind == ast.GETTER_METHOD </span><span class="cov8" title="1">{
+                boundMethod := method.bind(object)
+                value, err := boundMethod.Call(i, []any{})
+                if err != nil </span><span class="cov0" title="0">{
+                        panic(i.errors.RuntimeError(e.Keyword, err.Error()))</span>
+                }
+
+                <span class="cov8" title="1">return value</span>
+        }
+
+        <span class="cov8" title="1">return method.bind(object)</span>
+}
+
+func (i *Interpreter) VisitSuperSetExpression(e *ast.SuperSetExpression) any <span class="cov8" title="1">{
+        distance := i.locals[e]
+        superclass := i.environment.getAt(distance, "super")
+        sc := superclass.(*LoxClass)
+        object := i.environment.getAt(distance-1, "this").(LoxObject)
+        method := sc.findMethod(e.Method.Lexeme)
+
+        if method == nil </span><span class="cov0" title="0">{
+                panic(i.errors.RuntimeError(e.Method, "Undefined setter '"+e.Method.Lexeme+"'."))</span>
+        }
+
+        // the only case where it makes sense to use a super set expression
+        // is if the method is a setter
+        <span class="cov8" title="1">if method.declaration.Kind == ast.SETTER_METHOD </span><span class="cov8" title="1">{
+                value := i.evaluate(e.Value)
+                boundMethod := method.bind(object)
+                value, err := boundMethod.Call(i, []any{value})
+                if err != nil </span><span class="cov0" title="0">{
+                        panic(i.errors.RuntimeError(e.Keyword, err.Error()))</span>
+                }
+
+                <span class="cov8" title="1">return value</span>
+        }
+
+        <span class="cov0" title="0">panic(i.errors.RuntimeError(e.Keyword, "Method is not a setter"))</span>
+}
+
+func (i *Interpreter) arrayIndexExpression(e *ast.IndexExpression) any <span class="cov8" title="1">{
+        object := i.evaluate(e.Object)
+        leftIndex, leftIsNumber := i.evaluate(e.LeftIndex).(float64)
+        var (
+                rightIndex    float64
+                rightIsNumber bool = false
+        )
+        if e.RightIndex != nil </span><span class="cov8" title="1">{
+                rightIndex, rightIsNumber = i.evaluate(e.RightIndex).(float64)
+        }</span>
+
+        <span class="cov8" title="1">if !leftIsNumber || !isInteger(leftIndex) </span><span class="cov0" title="0">{
+                panic(i.errors.RuntimeError(e.ClosingBracket, "Index must be integer"))</span>
+        }
+
+        <span class="cov8" title="1">if rightIsNumber &amp;&amp; (!rightIsNumber || !isInteger(rightIndex)) </span><span class="cov0" title="0">{
+                panic(i.errors.RuntimeError(e.ClosingBracket, "Index must be integer"))</span>
+        }
+
+        <span class="cov8" title="1">switch val := object.(type) </span>{
+        case LoxArray:<span class="cov8" title="1">
+                </span><span class="cov8" title="1">{
+                        if leftIndex &lt; 0 || int(leftIndex) &gt;= len(val) ||
+                                (rightIsNumber &amp;&amp; (rightIndex &lt; 0 || int(rightIndex) &gt; len(val))) </span><span class="cov0" title="0">{
+                                panic(i.errors.RuntimeError(e.ClosingBracket, "Index is out of range"))</span>
+                        }
+                        <span class="cov8" title="1">if rightIsNumber &amp;&amp; (leftIndex &gt; rightIndex) </span><span class="cov0" title="0">{
+                                panic(i.errors.RuntimeError(e.ClosingBracket, "Right index of slice must be greater or equal to left index"))</span>
+                        }
+                        <span class="cov8" title="1">if rightIsNumber </span><span class="cov8" title="1">{
+                                return val[int(leftIndex):int(rightIndex)]
+                        }</span> else<span class="cov8" title="1"> {
+                                return val[int(leftIndex)]
+                        }</span>
+                }
+        case string:<span class="cov8" title="1">
+                </span><span class="cov8" title="1">{
+                        if leftIndex &lt; 0 || int(leftIndex) &gt;= len(val) ||
+                                (rightIsNumber &amp;&amp; (rightIndex &lt; 0 || int(rightIndex) &gt; len(val))) </span><span class="cov0" title="0">{
+                                panic(i.errors.RuntimeError(e.ClosingBracket, "Index is out of range"))</span>
+                        }
+                        <span class="cov8" title="1">if rightIsNumber &amp;&amp; (leftIndex &gt; rightIndex) </span><span class="cov0" title="0">{
+                                panic(i.errors.RuntimeError(e.ClosingBracket, "Right index of slice must be greater or equal to left index"))</span>
+                        }
+                        <span class="cov8" title="1">if rightIsNumber </span><span class="cov8" title="1">{
+                                return val[int(leftIndex):int(rightIndex)]
+                        }</span> else<span class="cov8" title="1"> {
+                                return string(val[int(leftIndex)]) // go will return a byte
+                        }</span>
+                }
+        default:<span class="cov0" title="0">
+                panic(i.errors.RuntimeError(e.ClosingBracket, "Unreachable"))</span>
+        }
+}
+
+func (i *Interpreter) mapIndexExpression(e *ast.IndexExpression) any <span class="cov8" title="1">{
+        object := i.evaluate(e.Object).(LoxMap)
+        key, isString := i.evaluate(e.LeftIndex).(string)
+
+        if e.RightIndex != nil </span><span class="cov0" title="0">{
+                panic(i.errors.RuntimeError(e.ClosingBracket, "Cannot slice maps"))</span>
+        }
+
+        <span class="cov8" title="1">if !isString </span><span class="cov0" title="0">{
+                panic(i.errors.RuntimeError(e.ClosingBracket, "Maps can only be indexed with strings"))</span>
+        }
+
+        <span class="cov8" title="1">hash := Hash(key)
+
+        return object[hash].Value</span>
+}
+
+func (i *Interpreter) VisitIndexExpression(e *ast.IndexExpression) any <span class="cov8" title="1">{
+        object := i.evaluate(e.Object)
+        switch object.(type) </span>{
+        case LoxArray, string:<span class="cov8" title="1">
+                return i.arrayIndexExpression(e)</span>
+        case LoxMap:<span class="cov8" title="1">
+                return i.mapIndexExpression(e)</span>
+        }
+        <span class="cov0" title="0">panic(i.errors.RuntimeError(e.ClosingBracket, "Can only index arrays, strings and maps"))</span>
+}
+
+func (i *Interpreter) arrayIndexedAssignmentExpression(e *ast.IndexedAssignmentExpression) any <span class="cov8" title="1">{
+        array, _ := i.evaluate(e.Left.Object).(LoxArray)
+        index, isNumber := i.evaluate(e.Left.LeftIndex).(float64)
+
+        // don't need to check for right index as using a slice for assignment is a parser error
+        if !isNumber || !isInteger(index) </span><span class="cov0" title="0">{
+                panic(i.errors.RuntimeError(e.Left.ClosingBracket, "Index must be integer"))</span>
+        }
+        <span class="cov8" title="1">if index &lt; 0 || int(index) &gt;= len(array) </span><span class="cov0" title="0">{
+                panic(i.errors.RuntimeError(e.Left.ClosingBracket, "Index is out of range for array"))</span>
+        }
+
+        <span class="cov8" title="1">value := i.evaluate(e.Value)
+        array[int(index)] = value
+        return value</span>
+}
+
+func (i *Interpreter) mapIndexedAssignmentExpression(e *ast.IndexedAssignmentExpression) any <span class="cov8" title="1">{
+        m, _ := i.evaluate(e.Left.Object).(LoxMap)
+        key, isString := i.evaluate(e.Left.LeftIndex).(string)
+
+        if !isString </span><span class="cov0" title="0">{
+                panic(i.errors.RuntimeError(e.Left.ClosingBracket, "map keys must be strings"))</span>
+        }
+
+        <span class="cov8" title="1">hash := Hash(key)
+        value := i.evaluate(e.Value)
+        m[hash] = MapPair{Key: key, Value: value}
+        return value</span>
+}
+
+func (i *Interpreter) VisitIndexedAssignmentExpression(e *ast.IndexedAssignmentExpression) any <span class="cov8" title="1">{
+        object := i.evaluate(e.Left.Object)
+        switch object.(type) </span>{
+        case LoxArray:<span class="cov8" title="1">
+                return i.arrayIndexedAssignmentExpression(e)</span>
+        case LoxMap:<span class="cov8" title="1">
+                return i.mapIndexedAssignmentExpression(e)</span>
+        }
+        <span class="cov0" title="0">panic(i.errors.RuntimeError(e.Left.ClosingBracket, "Can only assign to arrays and maps"))</span>
+}
+
+func (i *Interpreter) VisitLogicalExpression(le *ast.LogicalExpression) any <span class="cov8" title="1">{
+        left := i.evaluate(le.Left)
+
+        if le.Operator.Type == token.OR </span><span class="cov8" title="1">{
+                if isTruthy(left) </span><span class="cov8" title="1">{
+                        return left
+                }</span>
+        } else<span class="cov8" title="1"> {
+                if !isTruthy(left) </span><span class="cov8" title="1">{
+                        return left
+                }</span>
+        }
+
+        <span class="cov8" title="1">return i.evaluate(le.Right)</span>
+}
+
+func (i *Interpreter) VisitUnaryExpression(ue *ast.UnaryExpression) any <span class="cov8" title="1">{
+        right := i.evaluate(ue.Expr)
+        operator := ue.Operator
+
+        switch operator.Type </span>{
+        case token.BANG:<span class="cov8" title="1">
+                return !isTruthy(right)</span>
+        case token.MINUS:<span class="cov8" title="1">
+                </span><span class="cov8" title="1">{
+                        if r, ok := right.(float64); ok </span><span class="cov8" title="1">{
+                                return -r
+                        }</span>
+                        <span class="cov8" title="1">panic(i.errors.RuntimeError(operator, "Operand must be a number"))</span>
+                }
+        }
+
+        // Unreachable
+        <span class="cov0" title="0">panic(i.errors.RuntimeError(operator, "Unreachable"))</span>
+}
+
+func (i *Interpreter) VisitBinaryExpression(be *ast.BinaryExpression) any <span class="cov8" title="1">{
+        left := i.evaluate(be.Left)
+        right := i.evaluate(be.Right)
+        operator := be.Operator
+
+        switch operator.Type </span>{
+        // can compare any type with == or != and don't need to type check
+        case token.EQUAL_EQUAL:<span class="cov8" title="1">
+                return left == right</span>
+        case token.BANG_EQUAL:<span class="cov8" title="1">
+                return left != right</span>
+        // concatenate can be used on any basic types as long as one or more is a string
+        case token.PLUS:<span class="cov8" title="1">
+                </span><span class="cov8" title="1">{
+                        leftNum, leftIsNumber := left.(float64)
+                        rightNum, rightIsNumber := right.(float64)
+                        if leftIsNumber &amp;&amp; rightIsNumber </span><span class="cov8" title="1">{
+                                return leftNum + rightNum
+                        }</span>
+
+                        <span class="cov8" title="1">leftArr, leftIsArray := left.(LoxArray)
+                        rightArr, rightIsArray := right.(LoxArray)
+                        if leftIsArray &amp;&amp; rightIsArray </span><span class="cov8" title="1">{
+                                return append(leftArr, rightArr...)
+                        }</span>
+
+                        <span class="cov8" title="1">leftStr, leftIsString := left.(string)
+                        rightStr, rightIsString := right.(string)
+                        if leftIsString &amp;&amp; rightIsString </span><span class="cov8" title="1">{
+                                return leftStr + rightStr
+                        }</span> else<span class="cov8" title="1"> if leftIsString </span><span class="cov8" title="1">{
+                                if s, err := concatenate(operator, leftStr, right, false); err == nil </span><span class="cov8" title="1">{
+                                        return s
+                                }</span> else<span class="cov0" title="0"> {
+                                        panic(i.errors.RuntimeError(operator, err.Error()))</span>
+                                }
+                        } else<span class="cov8" title="1"> if rightIsString </span><span class="cov8" title="1">{
+                                if s, err := concatenate(operator, rightStr, left, true); err == nil </span><span class="cov8" title="1">{
+                                        return s
+                                }</span> else<span class="cov0" title="0"> {
+                                        panic(i.errors.RuntimeError(operator, err.Error()))</span>
+                                }
+                        } else<span class="cov0" title="0"> {
+                                panic(i.errors.RuntimeError(operator, "only valid for two numbers, two strings, two arrays, or one string and a number or boolean"))</span>
+                        }
+                }
+        // all other binary operations are only valid on numbers
+        default:<span class="cov8" title="1">
+                </span><span class="cov8" title="1">{
+                        l, lok := left.(float64)
+                        r, rok := right.(float64)
+                        if !lok || !rok </span><span class="cov0" title="0">{
+                                panic(i.errors.RuntimeError(operator, "only valid for numbers"))</span>
+                        }
+                        <span class="cov8" title="1">switch operator.Type </span>{
+                        case token.MINUS:<span class="cov8" title="1">
+                                return l - r</span>
+                        case token.SLASH:<span class="cov8" title="1">
+                                return l / r</span>
+                        case token.STAR:<span class="cov8" title="1">
+                                return l * r</span>
+                        case token.GREATER:<span class="cov8" title="1">
+                                return l &gt; r</span>
+                        case token.GREATER_EQUAL:<span class="cov8" title="1">
+                                return l &gt;= r</span>
+                        case token.LESS:<span class="cov8" title="1">
+                                return l &lt; r</span>
+                        case token.LESS_EQUAL:<span class="cov8" title="1">
+                                return l &lt;= r</span>
+                        }
+                }
+        }
+
+        // Unreachable
+        <span class="cov0" title="0">panic(i.errors.RuntimeError(operator, "Unreachable"))</span>
+}
+
+func (i *Interpreter) VisitLambdaExpression(e *ast.LambdaExpression) any <span class="cov8" title="1">{
+        return &amp;LoxFunction{declaration: e.Function, closure: i.environment}
+}</span>
+
+func (i *Interpreter) VisitCallExpression(e *ast.CallExpression) any <span class="cov8" title="1">{
+        callee := i.evaluate(e.Callee)
+        argValues := LoxArray{}
+        for _, argExpr := range e.Arguments </span><span class="cov8" title="1">{
+                argValues = append(argValues, i.evaluate(argExpr))
+        }</span>
+
+        <span class="cov8" title="1">if function, ok := callee.(LoxCallable); ok </span><span class="cov8" title="1">{
+                if len(argValues) != function.Arity() </span><span class="cov0" title="0">{
+                        panic(i.errors.RuntimeError(e.ClosingParen, fmt.Sprintf("Expected %d arguments but got %d", function.Arity(), len(argValues))))</span>
+                }
+                <span class="cov8" title="1">value, err := function.Call(i, argValues)
+                if err != nil </span><span class="cov0" title="0">{
+                        panic(i.errors.RuntimeError(e.ClosingParen, err.Error()))</span>
+                }
+
+                <span class="cov8" title="1">return value</span>
+        }
+        <span class="cov0" title="0">panic(i.errors.RuntimeError(e.ClosingParen, "Can only call functions and classes"))</span>
+}
+
+func (i *Interpreter) lookupVariable(name *token.Token, expression ast.Expression) any <span class="cov8" title="1">{
+        if distance, ok := i.locals[expression]; ok </span><span class="cov8" title="1">{
+                // safe to not check for error as the resolver should have done its job...
+                return i.environment.getAt(distance, name.Lexeme)
+        }</span> else<span class="cov8" title="1"> {
+                val, ok := i.globals.get(name)
+                if !ok </span><span class="cov0" title="0">{
+                        i.errors.RuntimeError(name, "Undefined variable '"+name.Lexeme+"'")
+                }</span>
+                <span class="cov8" title="1">return val</span>
+        }
+}
+
+func concatenate(operator *token.Token, stringValue string, otherValue any, reverse bool) (string, error) <span class="cov8" title="1">{
+        var other string
+        switch otherValue.(type) </span>{
+        case float64, bool:<span class="cov8" title="1">
+                other = Representation(otherValue)</span>
+        default:<span class="cov0" title="0">
+                return "", errors.New(fmt.Sprintf("cannot concatenate string with type %s", Representation(otherValue)))</span>
+        }
+
+        <span class="cov8" title="1">if reverse </span><span class="cov8" title="1">{
+                return other + stringValue, nil
+        }</span>
+        <span class="cov8" title="1">return stringValue + other, nil</span>
+}
+
+func isInteger(value float64) bool <span class="cov8" title="1">{
+        return value == float64(int(value))
+}</span>
+
+func isTruthy(value any) bool <span class="cov8" title="1">{
+        if value == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+        <span class="cov8" title="1">if v, ok := value.(bool); ok </span><span class="cov8" title="1">{
+                return v
+        }</span>
+        <span class="cov8" title="1">return true</span>
+}
+
+func Representation(v any) string <span class="cov8" title="1">{
+        switch v := v.(type) </span>{
+        case nil:<span class="cov8" title="1">
+                return "nil"</span>
+        case string:<span class="cov8" title="1">
+                return fmt.Sprintf("\"%s\"", v)</span>
+        case bool:<span class="cov8" title="1">
+                return fmt.Sprintf("%t", v)</span>
+        case float64:<span class="cov8" title="1">
+                return strconv.FormatFloat(v, 'f', -1, 64)</span>
+        case LoxArray:<span class="cov8" title="1">
+                </span><span class="cov8" title="1">{
+                        itemStrings := make([]string, len(v))
+                        for i, item := range v </span><span class="cov8" title="1">{
+                                itemStrings[i] = Representation(item)
+                        }</span>
+                        <span class="cov8" title="1">return "[" + strings.Join(itemStrings, ", ") + "]"</span>
+                }
+        case LoxMap:<span class="cov8" title="1">
+                return "&lt;map&gt;"</span>
+        case *LoxFunction:<span class="cov8" title="1">
+                if v.declaration.Name != nil </span><span class="cov8" title="1">{
+                        return "&lt;fn " + v.declaration.Name.Lexeme + "&gt;"
+                }</span> else<span class="cov8" title="1"> {
+                        return "&lt;lambda&gt;"
+                }</span>
+        case *LoxClass:<span class="cov8" title="1">
+                return "&lt;class " + v.Name + "&gt;"</span>
+        case *LoxInstance:<span class="cov8" title="1">
+                return "&lt;object " + v.Class.Name + "&gt;"</span>
+        case LoxNative:<span class="cov8" title="1">
+                return "&lt;native fn " + v.Name() + "&gt;"</span>
+        }
+
+        <span class="cov0" title="0">return "&lt;object&gt;"</span>
+}
+
+func PrintRepresentation(v any) string <span class="cov8" title="1">{
+        switch v := v.(type) </span>{
+        case string:<span class="cov8" title="1">
+                return fmt.Sprint(v)</span>
+        case nil, bool, float64, LoxArray, LoxCallable, LoxMap:<span class="cov8" title="1">
+                return Representation(v)</span>
+        }
+
+        <span class="cov0" title="0">return "&lt;object&gt;"</span>
+}
+
+func Hash(v string) int <span class="cov8" title="1">{
+        h := fnv.New64a()
+        h.Write([]byte(v))
+        return int(h.Sum64())
+}</span>
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package interpreter
+
+import (
+        "errors"
+        "fmt"
+        "time"
+
+        "golang.org/x/exp/maps"
+)
+
+type LoxNative interface {
+        LoxCallable
+        Name() string
+}
+
+var Natives = []LoxNative{
+        &amp;Clock{},
+        &amp;Print{},
+        &amp;String{},
+        &amp;Length{},
+        &amp;Map{},
+        &amp;Filter{},
+        &amp;Reduce{},
+        &amp;HasKey{},
+        &amp;Size{},
+        &amp;Values{},
+        &amp;Keys{},
+}
+
+type Clock struct{}
+
+func (Clock) Arity() int <span class="cov8" title="1">{
+        return 0
+}</span>
+
+func (Clock) Call(interpreter *Interpreter, arguments []any) (any, error) <span class="cov8" title="1">{
+        return float64(time.Now().UnixMilli() / 1000.0), nil
+}</span>
+
+func (Clock) Name() string <span class="cov8" title="1">{
+        return "clock"
+}</span>
+
+type Print struct{}
+
+func (Print) Arity() int <span class="cov8" title="1">{
+        return 1
+}</span>
+
+func (Print) Call(interpreter *Interpreter, arguments []any) (any, error) <span class="cov8" title="1">{
+        fmt.Println(PrintRepresentation(arguments[0]))
+        return nil, nil
+}</span>
+
+func (Print) Name() string <span class="cov8" title="1">{
+        return "print"
+}</span>
+
+type String struct{}
+
+func (String) Arity() int <span class="cov8" title="1">{
+        return 1
+}</span>
+
+func (String) Call(interpreter *Interpreter, arguments []any) (any, error) <span class="cov8" title="1">{
+        if s, ok := arguments[0].(string); ok </span><span class="cov0" title="0">{
+                return s, nil
+        }</span>
+        <span class="cov8" title="1">return Representation(arguments[0]), nil</span>
+}
+
+func (String) Name() string <span class="cov8" title="1">{
+        return "string"
+}</span>
+
+type Length struct{}
+
+func (Length) Arity() int <span class="cov8" title="1">{
+        return 1
+}</span>
+
+func (Length) Call(interpreter *Interpreter, arguments []any) (any, error) <span class="cov8" title="1">{
+        switch val := arguments[0].(type) </span>{
+        case LoxArray:<span class="cov8" title="1">
+                return float64(len(val)), nil</span>
+        case string:<span class="cov8" title="1">
+                return float64(len(val)), nil</span>
+        }
+        <span class="cov0" title="0">return nil, errors.New("can only call len on arrays or strings")</span>
+}
+
+func (Length) Name() string <span class="cov8" title="1">{
+        return "len"
+}</span>
+
+type Size struct{}
+
+func (Size) Arity() int <span class="cov8" title="1">{
+        return 1
+}</span>
+
+func (Size) Call(interpreter *Interpreter, arguments []any) (any, error) <span class="cov8" title="1">{
+        switch val := arguments[0].(type) </span>{
+        case LoxMap:<span class="cov8" title="1">
+                return float64(len(val)), nil</span>
+        }
+        <span class="cov0" title="0">return nil, errors.New("can only call size on maps")</span>
+}
+
+func (Size) Name() string <span class="cov8" title="1">{
+        return "size"
+}</span>
+
+type Map struct{}
+
+func (Map) Arity() int <span class="cov8" title="1">{
+        return 2
+}</span>
+
+func (Map) Call(interpreter *Interpreter, arguments []any) (any, error) <span class="cov8" title="1">{
+        array, isArray := arguments[0].(LoxArray)
+        function, isFunction := arguments[1].(LoxCallable)
+
+        if !isArray </span><span class="cov0" title="0">{
+                return nil, errors.New("first argument of map must be an array")
+        }</span>
+
+        <span class="cov8" title="1">if !isFunction || function.Arity() != 1 </span><span class="cov0" title="0">{
+                return nil, errors.New("second argument of map must be an function taking a single parameter")
+        }</span>
+
+        <span class="cov8" title="1">results := make(LoxArray, len(array))
+        for i, element := range array </span><span class="cov8" title="1">{
+                result, err := function.Call(interpreter, []any{element})
+                if err != nil </span><span class="cov0" title="0">{
+                        return nil, err
+                }</span>
+                <span class="cov8" title="1">results[i] = result</span>
+        }
+
+        <span class="cov8" title="1">return results, nil</span>
+}
+
+func (Map) Name() string <span class="cov8" title="1">{
+        return "map"
+}</span>
+
+type Reduce struct{}
+
+func (Reduce) Arity() int <span class="cov8" title="1">{
+        return 3
+}</span>
+
+func (Reduce) Call(interpreter *Interpreter, arguments []any) (any, error) <span class="cov8" title="1">{
+        initializer := arguments[0]
+        array, isArray := arguments[1].(LoxArray)
+        function, isFunction := arguments[2].(LoxCallable)
+
+        if !isArray </span><span class="cov0" title="0">{
+                return nil, errors.New("second argument of reduce must be an array")
+        }</span>
+
+        <span class="cov8" title="1">if !isFunction || function.Arity() != 2 </span><span class="cov0" title="0">{
+                return nil, errors.New("third argument of reduce must be an function taking two parameters - the accumulator and the current element")
+        }</span>
+
+        <span class="cov8" title="1">accumulator := initializer
+        var err error
+        for _, element := range array </span><span class="cov8" title="1">{
+                accumulator, err = function.Call(interpreter, []any{accumulator, element})
+                if err != nil </span><span class="cov0" title="0">{
+                        return nil, err
+                }</span>
+        }
+
+        <span class="cov8" title="1">return accumulator, nil</span>
+}
+
+func (Reduce) Name() string <span class="cov8" title="1">{
+        return "reduce"
+}</span>
+
+type Filter struct{}
+
+func (Filter) Arity() int <span class="cov8" title="1">{
+        return 2
+}</span>
+
+func (Filter) Call(interpreter *Interpreter, arguments []any) (any, error) <span class="cov8" title="1">{
+        array, isArray := arguments[0].(LoxArray)
+        function, isFunction := arguments[1].(LoxCallable)
+
+        if !isArray </span><span class="cov0" title="0">{
+                return nil, errors.New("first argument of map must be an array")
+        }</span>
+
+        <span class="cov8" title="1">if !isFunction || function.Arity() != 1 </span><span class="cov0" title="0">{
+                return nil, errors.New("second argument of map must be an function taking a single parameter")
+        }</span>
+
+        <span class="cov8" title="1">results := make(LoxArray, 0, len(array))
+        for _, element := range array </span><span class="cov8" title="1">{
+                result, err := function.Call(interpreter, []any{element})
+                if err != nil </span><span class="cov0" title="0">{
+                        return nil, err
+                }</span>
+                <span class="cov8" title="1">if isTruthy(result) </span><span class="cov8" title="1">{
+                        results = append(results, element)
+                }</span>
+        }
+
+        <span class="cov8" title="1">return results, nil</span>
+}
+
+func (Filter) Name() string <span class="cov8" title="1">{
+        return "filter"
+}</span>
+
+type HasKey struct{}
+
+func (HasKey) Arity() int <span class="cov8" title="1">{
+        return 2
+}</span>
+
+func (HasKey) Call(interpreter *Interpreter, arguments []any) (any, error) <span class="cov8" title="1">{
+        m, isMap := arguments[0].(LoxMap)
+        key, isString := arguments[1].(string)
+
+        if !isMap </span><span class="cov0" title="0">{
+                return nil, errors.New("first argument of hasKey must be a map")
+        }</span>
+
+        <span class="cov8" title="1">if !isString </span><span class="cov0" title="0">{
+                return nil, errors.New("second argument of hasKey must be a string")
+        }</span>
+
+        <span class="cov8" title="1">hash := Hash(key)
+
+        _, ok := m[hash]
+        return ok, nil</span>
+}
+
+func (HasKey) Name() string <span class="cov8" title="1">{
+        return "hasKey"
+}</span>
+
+type Values struct{}
+
+func (Values) Arity() int <span class="cov8" title="1">{
+        return 1
+}</span>
+
+func (Values) Call(interpreter *Interpreter, arguments []any) (any, error) <span class="cov8" title="1">{
+        m, isMap := arguments[0].(LoxMap)
+
+        if !isMap </span><span class="cov0" title="0">{
+                return nil, errors.New("argument of values must be a map")
+        }</span>
+
+        <span class="cov8" title="1">pairs := maps.Values(m)
+        values := make(LoxArray, len(pairs))
+        for i, pair := range pairs </span><span class="cov8" title="1">{
+                values[i] = pair.Value
+        }</span>
+
+        <span class="cov8" title="1">return values, nil</span>
+}
+
+func (Values) Name() string <span class="cov8" title="1">{
+        return "values"
+}</span>
+
+type Keys struct{}
+
+func (Keys) Arity() int <span class="cov8" title="1">{
+        return 1
+}</span>
+
+func (Keys) Call(interpreter *Interpreter, arguments []any) (any, error) <span class="cov8" title="1">{
+        m, isMap := arguments[0].(LoxMap)
+
+        if !isMap </span><span class="cov0" title="0">{
+                return nil, errors.New("argument of keys must be a map")
+        }</span>
+
+        <span class="cov8" title="1">pairs := maps.Values(m)
+        keys := make(LoxArray, len(pairs))
+        for i, pair := range pairs </span><span class="cov8" title="1">{
+                keys[i] = pair.Key
+        }</span>
+
+        <span class="cov8" title="1">return keys, nil</span>
+}
+
+func (Keys) Name() string <span class="cov8" title="1">{
+        return "keys"
+}</span>
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package lox_error
+
+import (
+        "errors"
+
+        "github.com/fatih/color"
+        "github.com/hutcho66/glox/src/pkg/token"
+)
+
+type Reporter interface {
+        Report(line int, where, message string)
+}
+
+type LoxReporter struct{}
+
+func (LoxReporter) Report(line int, where, message string) <span class="cov0" title="0">{
+        color.Red("[line %d] Error%s: %s\n", line, where, message)
+}</span>
+
+type LoxErrors struct {
+        hadScanningError, hadParsingError, hadResolutionError, hadRuntimeError bool
+        reporter                                                               Reporter
+}
+
+func NewLoxErrors(reporter Reporter) *LoxErrors <span class="cov8" title="1">{
+        return &amp;LoxErrors{reporter: reporter}
+}</span>
+
+func (l *LoxErrors) ScannerError(line int, message string) <span class="cov8" title="1">{
+        l.hadParsingError = true
+        l.reporter.Report(line, "", message)
+}</span>
+
+func (l *LoxErrors) ParserError(t *token.Token, message string) error <span class="cov8" title="1">{
+        l.hadParsingError = true
+        if t.Type == token.EOF </span><span class="cov0" title="0">{
+                l.reporter.Report(t.Line, " at end", message)
+        }</span> else<span class="cov8" title="1"> {
+                l.reporter.Report(t.Line, " at '"+t.Lexeme+"'", message)
+        }</span>
+
+        <span class="cov8" title="1">return errors.New("")</span>
+}
+
+func (l *LoxErrors) ResolutionError(t *token.Token, message string) error <span class="cov8" title="1">{
+        l.hadResolutionError = true
+        if t.Type == token.EOF </span><span class="cov0" title="0">{
+                l.reporter.Report(t.Line, " at end", message)
+        }</span> else<span class="cov8" title="1"> {
+                l.reporter.Report(t.Line, " at '"+t.Lexeme+"'", message)
+        }</span>
+
+        <span class="cov8" title="1">return errors.New("")</span>
+}
+
+func (l *LoxErrors) RuntimeError(t *token.Token, message string) error <span class="cov8" title="1">{
+        l.hadRuntimeError = true
+        l.reporter.Report(t.Line, " at '"+t.Lexeme+"'", message)
+        return errors.New("")
+}</span>
+
+func (l *LoxErrors) HadScanningError() bool <span class="cov8" title="1">{
+        return l.hadParsingError
+}</span>
+
+func (l *LoxErrors) HadParsingError() bool <span class="cov8" title="1">{
+        return l.hadParsingError
+}</span>
+
+func (l *LoxErrors) HadRuntimeError() bool <span class="cov8" title="1">{
+        return l.hadRuntimeError
+}</span>
+
+func (l *LoxErrors) HadResolutionError() bool <span class="cov8" title="1">{
+        return l.hadResolutionError
+}</span>
+
+func (l *LoxErrors) ResetError() <span class="cov0" title="0">{
+        l.hadScanningError = false
+        l.hadParsingError = false
+        l.hadRuntimeError = false
+        l.hadResolutionError = false
+}</span>
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package parser
+
+import (
+        "github.com/hutcho66/glox/src/pkg/ast"
+        "github.com/hutcho66/glox/src/pkg/lox_error"
+        "github.com/hutcho66/glox/src/pkg/token"
+)
+
+type Parser struct {
+        errors  *lox_error.LoxErrors
+        tokens  []token.Token
+        current int
+}
+
+func NewParser(tokens []token.Token, errors *lox_error.LoxErrors) *Parser <span class="cov8" title="1">{
+        return &amp;Parser{
+                errors:  errors,
+                tokens:  tokens,
+                current: 0,
+        }
+}</span>
+
+func (p *Parser) Parse() []ast.Statement <span class="cov8" title="1">{
+        statements := []ast.Statement{}
+        for !p.isAtEnd() </span><span class="cov8" title="1">{
+                if !p.match(token.NEW_LINE) </span><span class="cov8" title="1">{
+                        statements = append(statements, p.declaration())
+                }</span>
+        }
+
+        <span class="cov8" title="1">return statements</span>
+}
+
+func (p *Parser) declaration() (declaration ast.Statement) <span class="cov8" title="1">{
+        // catch any panics and synchronize to recover
+        defer func() </span><span class="cov8" title="1">{
+                if err := recover(); err != nil </span><span class="cov8" title="1">{
+                        p.synchronize()
+
+                        // return nil for this statement
+                        declaration = nil
+                        return
+                }</span>
+        }()
+
+        <span class="cov8" title="1">if p.match(token.VAR) </span><span class="cov8" title="1">{
+                return p.varDeclaration()
+        }</span> else<span class="cov8" title="1"> if p.match(token.CLASS) </span><span class="cov8" title="1">{
+                return p.classDeclaration()
+        }</span> else<span class="cov8" title="1"> if p.match(token.FUN) </span><span class="cov8" title="1">{
+                return p.funDeclaration("function")
+        }</span> else<span class="cov8" title="1"> {
+                return p.statement()
+        }</span>
+
+}
+
+func (p *Parser) varDeclaration() ast.Statement <span class="cov8" title="1">{
+        name := p.consume(token.IDENTIFIER, "Expect variable name.")
+
+        var initializer ast.Expression = nil
+        if p.match(token.EQUAL) </span><span class="cov8" title="1">{
+                initializer = p.expression()
+        }</span>
+
+        <span class="cov8" title="1">p.endStatement()
+
+        return &amp;ast.VarStatement{Name: name, Initializer: initializer}</span>
+}
+
+func (p *Parser) classDeclaration() ast.Statement <span class="cov8" title="1">{
+        name := p.consume(token.IDENTIFIER, "Expect class name.")
+
+        var super *ast.VariableExpression = nil
+        if p.match(token.LESS) </span><span class="cov8" title="1">{
+                p.consume(token.IDENTIFIER, "Expect superclass name.")
+                super = &amp;ast.VariableExpression{Name: p.previous()}
+        }</span>
+
+        <span class="cov8" title="1">p.consume(token.LEFT_BRACE, "Exepct '{' before class body.")
+
+        methods := []*ast.FunctionStatement{}
+        p.eatNewLines()
+        for !p.check(token.RIGHT_BRACE) &amp;&amp; !p.isAtEnd() </span><span class="cov8" title="1">{
+                if p.match(token.GET) </span><span class="cov8" title="1">{
+                        // this is a getter
+                        name := p.consume(token.IDENTIFIER, "Expect getter name.")
+                        p.consume(token.LEFT_BRACE, "Expect '{' after getter name")
+
+                        body := p.block()
+                        getter := &amp;ast.FunctionStatement{Name: name, Params: []*token.Token{}, Body: body, Kind: ast.GETTER_METHOD}
+                        methods = append(methods, getter)
+                }</span> else<span class="cov8" title="1"> if p.match(token.SET) </span><span class="cov8" title="1">{
+                        name := p.consume(token.IDENTIFIER, "Expect setter name.")
+                        p.consume(token.LEFT_PAREN, "Expect '(' after setter name.")
+                        value := p.consume(token.IDENTIFIER, "Expect parameter name.")
+                        p.consume(token.RIGHT_PAREN, "Expect ')' after setter parameter")
+
+                        p.consume(token.LEFT_BRACE, "Expect '{' before setter body.")
+
+                        body := p.block()
+
+                        setter := &amp;ast.FunctionStatement{Name: name, Params: []*token.Token{value}, Body: body, Kind: ast.SETTER_METHOD}
+                        methods = append(methods, setter)
+                }</span> else<span class="cov8" title="1"> {
+                        method := p.funDeclaration("method").(*ast.FunctionStatement)
+                        methods = append(methods, method)
+                }</span>
+
+                <span class="cov8" title="1">p.eatNewLines()</span>
+        }
+
+        <span class="cov8" title="1">p.consume(token.RIGHT_BRACE, "Expect '}' after class body.")
+
+        return &amp;ast.ClassStatement{Name: name, Methods: methods, Superclass: super}</span>
+}
+
+func (p *Parser) funDeclaration(kind string) ast.Statement <span class="cov8" title="1">{
+        var methodKind ast.MethodType = ast.NOT_METHOD
+        if p.match(token.STATIC) </span><span class="cov8" title="1">{
+                methodKind = ast.STATIC_METHOD
+        }</span> else<span class="cov8" title="1"> if kind == "method" </span><span class="cov8" title="1">{
+                methodKind = ast.NORMAL_METHOD
+        }</span>
+
+        <span class="cov8" title="1">name := p.consume(token.IDENTIFIER, "Expect "+kind+" name")
+        p.consume(token.LEFT_PAREN, "Expect '(' after "+kind+" name")
+        parameters := []*token.Token{}
+        if !p.check(token.RIGHT_PAREN) </span><span class="cov8" title="1">{
+                for ok := true; ok; ok = p.match(token.COMMA) </span><span class="cov8" title="1">{
+                        p.eatNewLines()
+                        if len(parameters) &gt;= 255 </span><span class="cov0" title="0">{
+                                panic(p.errors.ParserError(p.peek(), "Can't have more than 255 parameters"))</span>
+                        }
+
+                        <span class="cov8" title="1">parameters = append(parameters, p.consume(token.IDENTIFIER, "Expect parameter name"))</span>
+                }
+        }
+        <span class="cov8" title="1">p.consume(token.RIGHT_PAREN, "Expect ')' after parameters")
+
+        p.consume(token.LEFT_BRACE, "Expect '{' before "+kind+" body")
+        body := p.block()
+
+        return &amp;ast.FunctionStatement{Name: name, Params: parameters, Body: body, Kind: methodKind}</span>
+}
+
+func (p *Parser) statement() ast.Statement <span class="cov8" title="1">{
+        // if p.match(token.NEW_LINE) {
+        //         // consume and retry
+        //         return p.statement()
+        // }
+
+        if p.match(token.RETURN) </span><span class="cov8" title="1">{
+                return p.returnStatement()
+        }</span>
+
+        <span class="cov8" title="1">if p.match(token.BREAK) </span><span class="cov8" title="1">{
+                return p.breakStatement()
+        }</span>
+
+        <span class="cov8" title="1">if p.match(token.CONTINUE) </span><span class="cov8" title="1">{
+                return p.continueStatement()
+        }</span>
+
+        <span class="cov8" title="1">if p.match(token.IF) </span><span class="cov8" title="1">{
+                return p.ifStatement()
+        }</span>
+
+        <span class="cov8" title="1">if p.match(token.WHILE) </span><span class="cov8" title="1">{
+                return p.whileStatement()
+        }</span>
+
+        <span class="cov8" title="1">if p.match(token.FOR) </span><span class="cov8" title="1">{
+                return p.forStatement()
+        }</span>
+
+        <span class="cov8" title="1">if p.check(token.LEFT_BRACE) </span><span class="cov8" title="1">{
+                if p.checkAhead(token.RIGHT_BRACE, 1) || (p.checkAhead(token.STRING, 1) &amp;&amp; p.checkAhead(token.COLON, 2)) </span><span class="cov8" title="1">{
+                        // this looks like a map
+                        return p.expressionStatement()
+                }</span>
+                <span class="cov8" title="1">p.match(token.LEFT_BRACE)
+                return &amp;ast.BlockStatement{Statements: p.block()}</span>
+        }
+
+        <span class="cov8" title="1">return p.expressionStatement()</span>
+}
+
+func (p *Parser) block() []ast.Statement <span class="cov8" title="1">{
+        statements := []ast.Statement{}
+
+        for !p.check(token.RIGHT_BRACE) &amp;&amp; !p.isAtEnd() </span><span class="cov8" title="1">{
+                if !p.match(token.NEW_LINE) </span><span class="cov8" title="1">{
+                        statement := p.declaration()
+                        statements = append(statements, statement)
+                }</span>
+        }
+
+        <span class="cov8" title="1">p.consume(token.RIGHT_BRACE, "Expect '}' after block")
+        return statements</span>
+}
+
+func (p *Parser) returnStatement() ast.Statement <span class="cov8" title="1">{
+        keyword := p.previous()
+        var value ast.Expression = nil
+        if !p.check(token.SEMICOLON) &amp;&amp; !p.check(token.NEW_LINE) </span><span class="cov8" title="1">{
+                value = p.expression()
+        }</span>
+
+        <span class="cov8" title="1">p.endStatement()
+        return &amp;ast.ReturnStatement{Keyword: keyword, Value: value}</span>
+}
+
+func (p *Parser) breakStatement() ast.Statement <span class="cov8" title="1">{
+        keyword := p.previous()
+        p.endStatement()
+        return &amp;ast.BreakStatement{Keyword: keyword}
+}</span>
+
+func (p *Parser) continueStatement() ast.Statement <span class="cov8" title="1">{
+        keyword := p.previous()
+        p.endStatement()
+        return &amp;ast.ContinueStatement{Keyword: keyword}
+}</span>
+
+func (p *Parser) ifStatement() ast.Statement <span class="cov8" title="1">{
+        p.consume(token.LEFT_PAREN, "Expect '(' after 'if'")
+        condition := p.expression()
+        p.consume(token.RIGHT_PAREN, "Expect ')' after if condition")
+        consequence := p.statement()
+
+        var alternative ast.Statement = nil
+        if p.match(token.ELSE) </span><span class="cov8" title="1">{
+                alternative = p.statement()
+        }</span>
+
+        <span class="cov8" title="1">return &amp;ast.IfStatement{Condition: condition, Consequence: consequence, Alternative: alternative}</span>
+}
+
+func (p *Parser) whileStatement() ast.Statement <span class="cov8" title="1">{
+        p.consume(token.LEFT_PAREN, "Expect '(' after 'while'")
+        condition := p.expression()
+        p.consume(token.RIGHT_PAREN, "Expect ')' after while condition")
+
+        body := p.statement()
+
+        // while statements have no increment
+        return &amp;ast.LoopStatement{Condition: condition, Body: body, Increment: nil}
+}</span>
+
+func (p *Parser) forStatement() ast.Statement <span class="cov8" title="1">{
+        p.consume(token.LEFT_PAREN, "Expect '(' after 'for'")
+
+        if p.check(token.VAR) &amp;&amp; p.checkAhead(token.OF, 2) </span><span class="cov8" title="1">{
+                // for (IDENT of ARRAY)format
+                p.match(token.VAR)
+                name := p.consume(token.IDENTIFIER, "Expect variable name after var")
+                p.consume(token.OF, "Expect 'of' after variable name")
+                array := p.expression()
+                p.consume(token.RIGHT_PAREN, "Expect ')' after for clauses")
+
+                body := p.statement()
+
+                return &amp;ast.ForEachStatement{VariableName: name, Array: array, Body: body}
+        }</span>
+
+        // else continue with c-style loop
+        <span class="cov8" title="1">var initializer ast.Statement
+        if p.match(token.SEMICOLON) </span><span class="cov8" title="1">{
+                initializer = nil
+        }</span> else<span class="cov8" title="1"> if p.match(token.VAR) </span><span class="cov8" title="1">{
+                initializer = p.varDeclaration()
+        }</span> else<span class="cov8" title="1"> {
+                initializer = p.expressionStatement()
+        }</span>
+
+        <span class="cov8" title="1">var condition ast.Expression = nil
+        if !p.check(token.SEMICOLON) </span><span class="cov8" title="1">{
+                condition = p.expression()
+        }</span>
+        <span class="cov8" title="1">p.consume(token.SEMICOLON, "Expect ';' after loop condition")
+
+        var increment ast.Expression = nil
+        if !p.check(token.RIGHT_PAREN) </span><span class="cov8" title="1">{
+                increment = p.expression()
+        }</span>
+        <span class="cov8" title="1">p.consume(token.RIGHT_PAREN, "Expect ')' after for clauses")
+
+        body := p.statement()
+
+        if condition == nil </span><span class="cov8" title="1">{
+                // if there is no condition, set it to 'true' to make infinite loop
+                condition = &amp;ast.LiteralExpression{Value: true}
+        }</span>
+        // create LoopStatement using condition, body and increment
+        <span class="cov8" title="1">body = &amp;ast.LoopStatement{Condition: condition, Body: body, Increment: increment}
+
+        // if there is an initializer, add before loop statement
+        if initializer != nil </span><span class="cov8" title="1">{
+                body = &amp;ast.BlockStatement{
+                        Statements: []ast.Statement{
+                                initializer,
+                                body,
+                        },
+                }
+        }</span>
+
+        <span class="cov8" title="1">return body</span>
+}
+
+func (p *Parser) expressionStatement() ast.Statement <span class="cov8" title="1">{
+        expr := p.expression()
+        p.endStatement()
+        return &amp;ast.ExpressionStatement{Expr: expr}
+}</span>
+
+func (p *Parser) expression() ast.Expression <span class="cov8" title="1">{
+        if p.check(token.LEFT_PAREN) </span><span class="cov8" title="1">{
+                // need to check ahead to test if this is a lambda
+                if p.checkAhead(token.RIGHT_PAREN, 1) </span><span class="cov8" title="1">{
+                        // must be lambda with no params
+                        return p.lambda()
+                }</span>
+
+                <span class="cov8" title="1">if p.checkAhead(token.IDENTIFIER, 1) </span><span class="cov8" title="1">{
+                        // presence of comma indicates a lambda
+                        // as does a right paren and then the arrow operator
+                        if p.checkAhead(token.COMMA, 2) || p.checkAhead(token.RIGHT_PAREN, 2) &amp;&amp; p.checkAhead(token.LAMBDA_ARROW, 3) </span><span class="cov8" title="1">{
+                                return p.lambda()
+                        }</span>
+                }
+        }
+
+        <span class="cov8" title="1">if p.check(token.IDENTIFIER) &amp;&amp; p.checkAhead(token.LAMBDA_ARROW, 1) </span><span class="cov8" title="1">{
+                // x =&gt; &lt;expression&gt;
+                return p.lambda()
+        }</span>
+
+        <span class="cov8" title="1">return p.ternary()</span>
+}
+
+func (p *Parser) lambda() ast.Expression <span class="cov8" title="1">{
+        parameters := []*token.Token{}
+        if p.match(token.IDENTIFIER) </span><span class="cov8" title="1">{
+                // x =&gt; &lt;expression&gt; form
+                parameters = append(parameters, p.previous())
+        }</span> else<span class="cov8" title="1"> {
+                p.consume(token.LEFT_PAREN, "unexpected error") // already checked
+
+                if !p.check(token.RIGHT_PAREN) </span><span class="cov8" title="1">{
+                        for ok := true; ok; ok = p.match(token.COMMA) </span><span class="cov8" title="1">{
+                                p.eatNewLines()
+                                if len(parameters) &gt;= 255 </span><span class="cov0" title="0">{
+                                        panic(p.errors.ParserError(p.peek(), "Can't have more than 255 parameters"))</span>
+                                }
+                                <span class="cov8" title="1">parameters = append(parameters, p.consume(token.IDENTIFIER, "Expect parameter name"))</span>
+                        }
+                }
+
+                <span class="cov8" title="1">p.consume(token.RIGHT_PAREN, "Expect ')' after parameters")</span>
+        }
+
+        <span class="cov8" title="1">operator := p.consume(token.LAMBDA_ARROW, "Expect '=&gt;' after lambda parameters")
+
+        var body []ast.Statement
+        if !p.check(token.LEFT_BRACE) || (p.checkAhead(token.STRING, 1) &amp;&amp; p.checkAhead(token.COLON, 2)) </span><span class="cov8" title="1">{
+                // this is an expression return lambda
+                line := p.peek().Line
+                expression := p.expression()
+                // add implicit return statement
+                token := &amp;token.Token{Type: token.RETURN, Lexeme: "return", Literal: nil, Line: line}
+                body = []ast.Statement{
+                        &amp;ast.ReturnStatement{Keyword: token, Value: expression},
+                }
+        }</span> else<span class="cov8" title="1"> {
+                // this is a block lambda
+                p.match(token.LEFT_BRACE)
+                body = p.block()
+        }</span>
+
+        <span class="cov8" title="1">function := &amp;ast.FunctionStatement{Name: nil, Params: parameters, Body: body}
+
+        return &amp;ast.LambdaExpression{Operator: operator, Function: function}</span>
+}
+
+func (p *Parser) ternary() ast.Expression <span class="cov8" title="1">{
+        condition := p.assignment()
+
+        if p.match(token.QUESTION) </span><span class="cov8" title="1">{
+                operator := p.previous()
+                consequence := p.expression()
+                p.consume(token.COLON, "Expect ':' after expression following '?'")
+                alternative := p.expression()
+
+                return &amp;ast.TernaryExpression{Condition: condition, Consequence: consequence, Alternative: alternative, Operator: operator}
+        }</span>
+
+        <span class="cov8" title="1">return condition</span>
+}
+
+func (p *Parser) assignment() ast.Expression <span class="cov8" title="1">{
+        expr := p.or()
+
+        if p.match(token.EQUAL) </span><span class="cov8" title="1">{
+                equals := p.previous()
+                value := p.assignment()
+
+                switch e := expr.(type) </span>{
+                case *ast.VariableExpression:<span class="cov8" title="1">
+                        return &amp;ast.AssignmentExpression{Name: e.Name, Value: value}</span>
+                case *ast.GetExpression:<span class="cov8" title="1">
+                        return &amp;ast.SetExpression{Object: e.Object, Name: e.Name, Value: value}</span>
+                case *ast.SuperGetExpression:<span class="cov8" title="1">
+                        return &amp;ast.SuperSetExpression{Keyword: e.Keyword, Method: e.Method, Value: value}</span>
+                case *ast.IndexExpression:<span class="cov8" title="1">
+                        if e.RightIndex != nil </span><span class="cov0" title="0">{
+                                panic(p.errors.ParserError(equals, "Cannot assign to array slice"))</span>
+                        }
+                        <span class="cov8" title="1">return &amp;ast.IndexedAssignmentExpression{Left: e, Value: value}</span>
+                }
+
+                <span class="cov0" title="0">panic(p.errors.ParserError(equals, "Invalid assignment target"))</span>
+        }
+
+        <span class="cov8" title="1">return expr</span>
+}
+
+func (p *Parser) or() ast.Expression <span class="cov8" title="1">{
+        expr := p.and()
+
+        for p.match(token.OR) </span><span class="cov8" title="1">{
+                operator := p.previous()
+                right := p.and()
+
+                expr = &amp;ast.LogicalExpression{Left: expr, Right: right, Operator: operator}
+        }</span>
+
+        <span class="cov8" title="1">return expr</span>
+}
+
+func (p *Parser) and() ast.Expression <span class="cov8" title="1">{
+        expr := p.equality()
+
+        for p.match(token.AND) </span><span class="cov8" title="1">{
+                operator := p.previous()
+                right := p.equality()
+
+                expr = &amp;ast.LogicalExpression{Left: expr, Right: right, Operator: operator}
+        }</span>
+
+        <span class="cov8" title="1">return expr</span>
+}
+
+func (p *Parser) equality() ast.Expression <span class="cov8" title="1">{
+        expr := p.comparison()
+
+        for p.match(token.BANG_EQUAL, token.EQUAL_EQUAL) </span><span class="cov8" title="1">{
+                operator := p.previous()
+                right := p.comparison()
+
+                expr = &amp;ast.BinaryExpression{Left: expr, Right: right, Operator: operator}
+        }</span>
+
+        <span class="cov8" title="1">return expr</span>
+}
+
+func (p *Parser) comparison() ast.Expression <span class="cov8" title="1">{
+        expr := p.term()
+
+        for p.match(token.GREATER, token.GREATER_EQUAL, token.LESS, token.LESS_EQUAL) </span><span class="cov8" title="1">{
+                operator := p.previous()
+                right := p.term()
+
+                expr = &amp;ast.BinaryExpression{Left: expr, Right: right, Operator: operator}
+        }</span>
+
+        <span class="cov8" title="1">return expr</span>
+}
+
+func (p *Parser) term() ast.Expression <span class="cov8" title="1">{
+        expr := p.factor()
+
+        for p.match(token.MINUS, token.PLUS) </span><span class="cov8" title="1">{
+                operator := p.previous()
+                right := p.factor()
+                expr = &amp;ast.BinaryExpression{Left: expr, Right: right, Operator: operator}
+        }</span>
+
+        <span class="cov8" title="1">return expr</span>
+}
+
+func (p *Parser) factor() ast.Expression <span class="cov8" title="1">{
+        expr := p.unary()
+
+        for p.match(token.SLASH, token.STAR) </span><span class="cov8" title="1">{
+                operator := p.previous()
+                right := p.unary()
+                expr = &amp;ast.BinaryExpression{Left: expr, Right: right, Operator: operator}
+        }</span>
+
+        <span class="cov8" title="1">return expr</span>
+}
+
+func (p *Parser) unary() ast.Expression <span class="cov8" title="1">{
+        if p.match(token.BANG, token.MINUS) </span><span class="cov8" title="1">{
+                operator := p.previous()
+                right := p.unary()
+                return &amp;ast.UnaryExpression{Expr: right, Operator: operator}
+        }</span>
+
+        <span class="cov8" title="1">return p.call_index()</span>
+}
+
+func (p *Parser) call_index() ast.Expression <span class="cov8" title="1">{
+        expr := p.primary()
+
+        for </span><span class="cov8" title="1">{
+                if p.match(token.LEFT_PAREN) </span><span class="cov8" title="1">{
+                        expr = p.finishCall(expr)
+                }</span> else<span class="cov8" title="1"> if p.match(token.LEFT_BRACKET) </span><span class="cov8" title="1">{
+                        expr = p.finishIndex(expr)
+                }</span> else<span class="cov8" title="1"> if p.match(token.DOT) </span><span class="cov8" title="1">{
+                        name := p.consume(token.IDENTIFIER, "Expect property name after '.'")
+                        expr = &amp;ast.GetExpression{Object: expr, Name: name}
+                }</span> else<span class="cov8" title="1"> {
+                        break</span>
+                }
+        }
+
+        <span class="cov8" title="1">return expr</span>
+}
+
+func (p *Parser) primary() ast.Expression <span class="cov8" title="1">{
+        if p.match(token.FALSE) </span><span class="cov8" title="1">{
+                return &amp;ast.LiteralExpression{Value: false}
+        }</span>
+        <span class="cov8" title="1">if p.match(token.TRUE) </span><span class="cov8" title="1">{
+                return &amp;ast.LiteralExpression{Value: true}
+        }</span>
+        <span class="cov8" title="1">if p.match(token.NIL) </span><span class="cov8" title="1">{
+                return &amp;ast.LiteralExpression{Value: nil}
+        }</span>
+        <span class="cov8" title="1">if p.match(token.NUMBER, token.STRING) </span><span class="cov8" title="1">{
+                return &amp;ast.LiteralExpression{Value: p.previous().Literal}
+        }</span>
+        <span class="cov8" title="1">if p.match(token.IDENTIFIER) </span><span class="cov8" title="1">{
+                return &amp;ast.VariableExpression{Name: p.previous()}
+        }</span>
+        <span class="cov8" title="1">if p.match(token.THIS) </span><span class="cov8" title="1">{
+                return &amp;ast.ThisExpression{Keyword: p.previous()}
+        }</span>
+        <span class="cov8" title="1">if p.match(token.SUPER) </span><span class="cov8" title="1">{
+                keyword := p.previous()
+                p.consume(token.DOT, "Expect '.' after 'super'")
+                method := p.consume(token.IDENTIFIER, "Expect superclass method name.")
+                return &amp;ast.SuperGetExpression{Keyword: keyword, Method: method}
+        }</span>
+        <span class="cov8" title="1">if p.match(token.LEFT_PAREN) </span><span class="cov8" title="1">{
+                if p.match(token.RIGHT_PAREN) </span><span class="cov8" title="1">{
+                        // empty sequence expression
+                        return &amp;ast.SequenceExpression{Items: []ast.Expression{}}
+                }</span>
+                <span class="cov8" title="1">exprs := p.expressionList()
+                p.consume(token.RIGHT_PAREN, "Expect ')' after expression")
+
+                if len(exprs) == 1 </span><span class="cov8" title="1">{
+                        return &amp;ast.GroupingExpression{Expr: exprs[0]}
+                }</span> else<span class="cov8" title="1"> {
+                        return &amp;ast.SequenceExpression{Items: exprs}
+                }</span>
+        }
+        <span class="cov8" title="1">if p.match(token.LEFT_BRACKET) </span><span class="cov8" title="1">{
+                if p.match(token.RIGHT_BRACKET) </span><span class="cov8" title="1">{
+                        // empty array
+                        return &amp;ast.ArrayExpression{Items: []ast.Expression{}}
+                }</span>
+                <span class="cov8" title="1">exprs := p.expressionList()
+                p.consume(token.RIGHT_BRACKET, "Expect ']' after array literal")
+
+                return &amp;ast.ArrayExpression{Items: exprs}</span>
+        }
+        <span class="cov8" title="1">if p.match(token.LEFT_BRACE) </span><span class="cov8" title="1">{
+                openingBrace := p.previous()
+                // eat any newlines, they are allowed before first key-pair
+                p.eatNewLines()
+
+                if p.match(token.RIGHT_BRACE) </span><span class="cov8" title="1">{
+                        // empty array
+                        return &amp;ast.MapExpression{OpeningBrace: openingBrace, Keys: []ast.Expression{}, Values: []ast.Expression{}}
+                }</span>
+
+                <span class="cov8" title="1">keys := []ast.Expression{}
+                values := []ast.Expression{}
+                for ok := true; ok; ok = p.match(token.COMMA) </span><span class="cov8" title="1">{
+                        p.eatNewLines()
+
+                        keys = append(keys, p.expression())
+                        p.consume(token.COLON, "Expect ':' between key and value in map literal")
+                        values = append(values, p.expression())
+
+                        p.eatNewLines()
+                }</span>
+                <span class="cov8" title="1">p.consume(token.RIGHT_BRACE, "Expect '}' after map literal")
+
+                return &amp;ast.MapExpression{OpeningBrace: openingBrace, Keys: keys, Values: values}</span>
+        }
+
+        <span class="cov8" title="1">panic(p.errors.ParserError(p.peek(), "Expect expression."))</span>
+}
+
+func (p *Parser) expressionList() []ast.Expression <span class="cov8" title="1">{
+        // eat any newlines, they are allowed before first expression in list
+        p.eatNewLines()
+
+        exprs := []ast.Expression{}
+        for ok := true; ok; ok = p.match(token.COMMA) </span><span class="cov8" title="1">{
+                p.eatNewLines()
+                exprs = append(exprs, p.expression())
+                p.eatNewLines()
+        }</span>
+        <span class="cov8" title="1">return exprs</span>
+}
+
+func (p *Parser) finishIndex(array ast.Expression) ast.Expression <span class="cov8" title="1">{
+        leftIndex := p.expression()
+        var rightIndex ast.Expression
+        if p.match(token.COLON) </span><span class="cov8" title="1">{
+                rightIndex = p.expression()
+        }</span>
+        <span class="cov8" title="1">closingBracket := p.consume(token.RIGHT_BRACKET, "Expect ']' after index")
+
+        return &amp;ast.IndexExpression{Object: array, LeftIndex: leftIndex, RightIndex: rightIndex, ClosingBracket: closingBracket}</span>
+}
+
+func (p *Parser) finishCall(callee ast.Expression) ast.Expression <span class="cov8" title="1">{
+        args := []ast.Expression{}
+        if !p.check(token.RIGHT_PAREN) </span><span class="cov8" title="1">{
+                for ok := true; ok; ok = p.match(token.COMMA) </span><span class="cov8" title="1">{
+                        p.eatNewLines()
+                        if len(args) &gt;= 255 </span><span class="cov0" title="0">{
+                                panic(p.errors.ParserError(p.peek(), "Can't have more than 255 arguments"))</span>
+                        }
+                        <span class="cov8" title="1">args = append(args, p.expression())</span>
+                }
+        }
+        <span class="cov8" title="1">closingParen := p.consume(token.RIGHT_PAREN, "Expect ')' after arguments")
+
+        return &amp;ast.CallExpression{Callee: callee, Arguments: args, ClosingParen: closingParen}</span>
+}
+
+func (p *Parser) consume(tokenType token.TokenType, message string) *token.Token <span class="cov8" title="1">{
+        if p.check(tokenType) </span><span class="cov8" title="1">{
+                return p.advance()
+        }</span>
+
+        <span class="cov0" title="0">err := p.errors.ParserError(p.peek(), message)
+        panic(err)</span>
+}
+
+func (p *Parser) endStatement() <span class="cov8" title="1">{
+        // a closing brace is a valid statement ending, to allow statements like this on one line
+        // `if (true) { var x = 5; print(x) }`
+        if p.check(token.RIGHT_BRACE) </span><span class="cov8" title="1">{
+                return
+        }</span>
+
+        // Otherwise, must have at least one semicolon or newline to terminate a statement
+        <span class="cov8" title="1">if terminated := p.match(token.SEMICOLON, token.NEW_LINE); !terminated &amp;&amp; !p.isAtEnd() </span><span class="cov0" title="0">{
+                panic(p.errors.ParserError(p.peek(), "Improperly terminated statement"))</span>
+        }
+
+        // Consume as many extra newlines as possible
+        <span class="cov8" title="1">p.eatNewLines()</span>
+}
+
+func (p *Parser) eatNewLines() <span class="cov8" title="1">{
+        for p.match(token.NEW_LINE) </span>{<span class="cov8" title="1">
+        }</span>
+}
+
+func (p *Parser) match(tokenTypes ...token.TokenType) bool <span class="cov8" title="1">{
+        for _, t := range tokenTypes </span><span class="cov8" title="1">{
+                if p.check(t) </span><span class="cov8" title="1">{
+                        p.advance()
+                        return true
+                }</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+func (p *Parser) check(tokenType token.TokenType) bool <span class="cov8" title="1">{
+        if p.isAtEnd() </span><span class="cov8" title="1">{
+                return false
+        }</span>
+        <span class="cov8" title="1">return p.peek().Type == tokenType</span>
+}
+
+func (p *Parser) checkAhead(tokenType token.TokenType, lookahead int) bool <span class="cov8" title="1">{
+        position := p.current + lookahead
+        return p.tokens[position].Type == tokenType
+}</span>
+
+func (p *Parser) advance() *token.Token <span class="cov8" title="1">{
+        if !p.isAtEnd() </span><span class="cov8" title="1">{
+                p.current++
+        }</span>
+        <span class="cov8" title="1">return p.previous()</span>
+}
+
+func (p *Parser) isAtEnd() bool <span class="cov8" title="1">{
+        return p.peek().Type == token.EOF
+}</span>
+
+func (p *Parser) peek() *token.Token <span class="cov8" title="1">{
+        return &amp;p.tokens[p.current]
+}</span>
+
+func (p *Parser) previous() *token.Token <span class="cov8" title="1">{
+        return &amp;p.tokens[p.current-1]
+}</span>
+
+func (p *Parser) synchronize() <span class="cov8" title="1">{
+        p.advance()
+
+        for !p.isAtEnd() </span><span class="cov0" title="0">{
+                if p.previous().Type == token.SEMICOLON </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">switch p.peek().Type </span>{
+                case token.CLASS, token.FUN, token.VAR, token.FOR, token.IF, token.WHILE, token.RETURN:<span class="cov0" title="0">
+                        return</span>
+                }
+
+                <span class="cov0" title="0">p.advance()</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">package resolver
+
+import (
+        "github.com/hutcho66/glox/src/pkg/ast"
+        "github.com/hutcho66/glox/src/pkg/interpreter"
+        "github.com/hutcho66/glox/src/pkg/lox_error"
+        "github.com/hutcho66/glox/src/pkg/token"
+)
+
+type FunctionType int
+type ClassType int
+
+const (
+        NOT_FUNCTION FunctionType = iota
+        FUNCTION
+        METHOD
+        INITIALIZER
+)
+
+const (
+        NOT_CLASS ClassType = iota
+        CLASS
+        SUBCLASS
+)
+
+type Resolver struct {
+        errors          *lox_error.LoxErrors
+        interpreter     *interpreter.Interpreter
+        scopes          []map[string]bool
+        currentFunction FunctionType
+        currentClass    ClassType
+        currentMethod   ast.MethodType
+        loop            bool
+}
+
+func NewResolver(interpreter *interpreter.Interpreter, errors *lox_error.LoxErrors) *Resolver <span class="cov8" title="1">{
+        return &amp;Resolver{
+                errors:          errors,
+                interpreter:     interpreter,
+                scopes:          []map[string]bool{},
+                currentFunction: NOT_FUNCTION,
+                currentClass:    NOT_CLASS,
+                currentMethod:   ast.NOT_METHOD,
+                loop:            false,
+        }
+}</span>
+
+func (r *Resolver) Resolve(statements []ast.Statement) (ok bool) <span class="cov8" title="1">{
+        defer func() </span><span class="cov8" title="1">{
+                // catch any errors
+                if err := recover(); err != nil </span><span class="cov8" title="1">{
+                        ok = false
+                        return
+                }</span>
+        }()
+
+        <span class="cov8" title="1">r.resolveStatements(statements)
+        return true</span>
+}
+
+func (r *Resolver) resolveStatements(statements []ast.Statement) <span class="cov8" title="1">{
+        for _, s := range statements </span><span class="cov8" title="1">{
+                r.resolveStatement(s)
+        }</span>
+}
+
+func (r *Resolver) resolveStatement(statement ast.Statement) <span class="cov8" title="1">{
+        statement.Accept(r)
+}</span>
+
+func (r *Resolver) resolveExpression(expression ast.Expression) <span class="cov8" title="1">{
+        expression.Accept(r)
+}</span>
+
+func (r *Resolver) resolveLocal(expression ast.Expression, name *token.Token) <span class="cov8" title="1">{
+        for i := range r.scopes </span><span class="cov8" title="1">{
+                i = len(r.scopes) - 1 - i // reverse order!
+                if _, ok := r.scopes[i][name.Lexeme]; ok </span><span class="cov8" title="1">{
+                        r.interpreter.Resolve(expression, len(r.scopes)-1-i)
+                        return
+                }</span>
+        }
+}
+
+func (r *Resolver) resolveFunction(function *ast.FunctionStatement, functionType FunctionType) <span class="cov8" title="1">{
+
+        if function.Kind == ast.STATIC_METHOD &amp;&amp; r.currentClass == NOT_CLASS </span><span class="cov0" title="0">{
+                panic(r.errors.ResolutionError(function.Name, "Cannot declare function as static outside of class declaration."))</span>
+        }
+
+        <span class="cov8" title="1">enclosingFunction := r.currentFunction
+        r.currentFunction = functionType
+
+        r.beginScope()
+        for _, param := range function.Params </span><span class="cov8" title="1">{
+                r.declare(param)
+                r.define(param)
+        }</span>
+        <span class="cov8" title="1">r.resolveStatements(function.Body)
+        r.endScope()
+
+        r.currentFunction = enclosingFunction</span>
+}
+
+func (r *Resolver) beginScope() <span class="cov8" title="1">{
+        r.scopes = append(r.scopes, make(map[string]bool))
+}</span>
+
+func (r *Resolver) endScope() <span class="cov8" title="1">{
+        // remove last element of scope
+        r.scopes = r.scopes[:len(r.scopes)-1]
+}</span>
+
+func (r *Resolver) peekScope() map[string]bool <span class="cov8" title="1">{
+        return r.scopes[len(r.scopes)-1]
+}</span>
+
+func (r *Resolver) declare(name *token.Token) <span class="cov8" title="1">{
+        if len(r.scopes) == 0 </span><span class="cov8" title="1">{
+                return
+        }</span>
+
+        <span class="cov8" title="1">scope := r.peekScope()
+
+        if _, ok := scope[name.Lexeme]; ok </span><span class="cov8" title="1">{
+                panic(r.errors.ResolutionError(name, "Already a variable with this name in scope"))</span>
+        }
+
+        <span class="cov8" title="1">scope[name.Lexeme] = false</span>
+}
+
+func (r *Resolver) define(name *token.Token) <span class="cov8" title="1">{
+        if len(r.scopes) == 0 </span><span class="cov8" title="1">{
+                return
+        }</span>
+
+        <span class="cov8" title="1">r.peekScope()[name.Lexeme] = true</span>
+}
+
+// Resolver implements ast.StatementVisitor.
+func (r *Resolver) VisitBlockStatement(s *ast.BlockStatement) <span class="cov8" title="1">{
+        r.beginScope()
+        r.resolveStatements(s.Statements)
+        r.endScope()
+}</span>
+
+func (r *Resolver) VisitExpressionStatement(e *ast.ExpressionStatement) <span class="cov8" title="1">{
+        r.resolveExpression(e.Expr)
+}</span>
+
+func (r *Resolver) VisitFunctionStatement(s *ast.FunctionStatement) <span class="cov8" title="1">{
+        r.declare(s.Name)
+        r.define(s.Name)
+
+        r.resolveFunction(s, FUNCTION)
+}</span>
+
+func (r *Resolver) VisitClassStatement(s *ast.ClassStatement) <span class="cov8" title="1">{
+        enclosingClass := r.currentClass
+        r.currentClass = CLASS
+
+        r.declare(s.Name)
+        r.define(s.Name)
+
+        if s.Superclass != nil </span><span class="cov8" title="1">{
+                if s.Name.Lexeme == s.Superclass.Name.Lexeme </span><span class="cov0" title="0">{
+                        panic(r.errors.ResolutionError(s.Superclass.Name, "A class can't inherit from itself."))</span>
+                }
+
+                <span class="cov8" title="1">r.currentClass = SUBCLASS
+                r.resolveExpression(s.Superclass)</span>
+        }
+
+        <span class="cov8" title="1">if s.Superclass != nil </span><span class="cov8" title="1">{
+                r.beginScope()
+                r.peekScope()["super"] = true
+        }</span>
+
+        <span class="cov8" title="1">r.beginScope()
+
+        r.peekScope()["this"] = true
+        for _, method := range s.Methods </span><span class="cov8" title="1">{
+                if method.Name.Lexeme == "init" </span><span class="cov8" title="1">{
+                        if method.Kind != ast.NORMAL_METHOD </span><span class="cov0" title="0">{
+                                panic(r.errors.ResolutionError(s.Name, "init method cannot be static, getter or setter"))</span>
+                        }
+                        <span class="cov8" title="1">r.resolveFunction(method, INITIALIZER)</span>
+                } else<span class="cov8" title="1"> {
+                        r.currentMethod = method.Kind
+                        r.resolveFunction(method, METHOD)
+                        r.currentMethod = ast.NOT_METHOD
+                }</span>
+        }
+
+        <span class="cov8" title="1">r.endScope()
+
+        if s.Superclass != nil </span><span class="cov8" title="1">{
+                r.endScope()
+        }</span>
+
+        <span class="cov8" title="1">r.currentClass = enclosingClass</span>
+}
+
+func (r *Resolver) VisitIfStatement(s *ast.IfStatement) <span class="cov8" title="1">{
+        r.resolveExpression(s.Condition)
+        r.resolveStatement(s.Consequence)
+        if s.Alternative != nil </span><span class="cov8" title="1">{
+                r.resolveStatement(s.Alternative)
+        }</span>
+}
+
+func (r *Resolver) VisitReturnStatement(s *ast.ReturnStatement) <span class="cov8" title="1">{
+        if r.currentFunction == NOT_FUNCTION </span><span class="cov0" title="0">{
+                panic(r.errors.ResolutionError(s.Keyword, "Can't return from top level code"))</span>
+        }
+        <span class="cov8" title="1">if s.Value != nil </span><span class="cov8" title="1">{
+                if r.currentFunction == INITIALIZER </span><span class="cov0" title="0">{
+                        panic(r.errors.ResolutionError(s.Keyword, "Can't return a value from an initializer"))</span>
+                }
+                <span class="cov8" title="1">if r.currentMethod == ast.SETTER_METHOD </span><span class="cov0" title="0">{
+                        panic(r.errors.ResolutionError(s.Keyword, "Can't return a value from a setter"))</span>
+                }
+                <span class="cov8" title="1">r.resolveExpression(s.Value)</span>
+        }
+}
+
+func (r *Resolver) VisitBreakStatement(s *ast.BreakStatement) <span class="cov8" title="1">{
+        if r.loop == false </span><span class="cov0" title="0">{
+                panic(r.errors.ResolutionError(s.Keyword, "Can't break when not in loop"))</span>
+        }
+}
+
+func (r *Resolver) VisitContinueStatement(s *ast.ContinueStatement) <span class="cov8" title="1">{
+        if r.loop == false </span><span class="cov0" title="0">{
+                panic(r.errors.ResolutionError(s.Keyword, "Can't continue when not in loop"))</span>
+        }
+}
+
+func (r *Resolver) VisitVarStatement(s *ast.VarStatement) <span class="cov8" title="1">{
+        r.declare(s.Name)
+        if s.Initializer != nil </span><span class="cov8" title="1">{
+                r.resolveExpression(s.Initializer)
+        }</span>
+        <span class="cov8" title="1">r.define(s.Name)</span>
+}
+
+func (r *Resolver) VisitLoopStatement(s *ast.LoopStatement) <span class="cov8" title="1">{
+        r.resolveExpression(s.Condition)
+
+        r.loop = true
+        r.resolveStatement(s.Body)
+        if s.Increment != nil </span><span class="cov8" title="1">{
+                r.resolveExpression(s.Increment)
+        }</span>
+        <span class="cov8" title="1">r.loop = false</span>
+}
+
+func (r *Resolver) VisitForEachStatement(s *ast.ForEachStatement) <span class="cov8" title="1">{
+        r.resolveExpression(s.Array)
+
+        // we need to begin a new scope here to contain the loop variable
+        r.beginScope()
+        r.declare(s.VariableName)
+        r.define(s.VariableName)
+
+        r.loop = true
+        r.resolveStatement(s.Body)
+        r.loop = false
+
+        r.endScope()
+}</span>
+
+// Resolver implements ast.ExprVisitor.
+func (r *Resolver) VisitAssignmentExpression(e *ast.AssignmentExpression) any <span class="cov8" title="1">{
+        r.resolveExpression(e.Value)
+        r.resolveLocal(e, e.Name)
+        return nil
+}</span>
+
+func (r *Resolver) VisitTernaryExpression(e *ast.TernaryExpression) any <span class="cov8" title="1">{
+        r.resolveExpression(e.Condition)
+        r.resolveExpression(e.Consequence)
+        r.resolveExpression(e.Alternative)
+        return nil
+}</span>
+
+func (r *Resolver) VisitBinaryExpression(e *ast.BinaryExpression) any <span class="cov8" title="1">{
+        r.resolveExpression(e.Left)
+        r.resolveExpression(e.Right)
+        return nil
+}</span>
+
+func (r *Resolver) VisitCallExpression(e *ast.CallExpression) any <span class="cov8" title="1">{
+        r.resolveExpression(e.Callee)
+        for _, arg := range e.Arguments </span><span class="cov8" title="1">{
+                r.resolveExpression(arg)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (r *Resolver) VisitIndexExpression(e *ast.IndexExpression) any <span class="cov8" title="1">{
+        r.resolveExpression(e.Object)
+        r.resolveExpression(e.LeftIndex)
+        if e.RightIndex != nil </span><span class="cov8" title="1">{
+                r.resolveExpression(e.RightIndex)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (r *Resolver) VisitGetExpression(e *ast.GetExpression) any <span class="cov8" title="1">{
+        r.resolveExpression(e.Object)
+        return nil
+}</span>
+
+func (r *Resolver) VisitSetExpression(e *ast.SetExpression) any <span class="cov8" title="1">{
+        r.resolveExpression(e.Value)
+        r.resolveExpression(e.Object)
+        return nil
+}</span>
+
+func (r *Resolver) VisitThisExpression(e *ast.ThisExpression) any <span class="cov8" title="1">{
+        if r.currentClass == NOT_CLASS </span><span class="cov0" title="0">{
+                panic(r.errors.ResolutionError(e.Keyword, "Can't use 'this' outside of a class."))</span>
+        }
+        <span class="cov8" title="1">r.resolveLocal(e, e.Keyword)
+        return nil</span>
+}
+
+func (r *Resolver) VisitSuperGetExpression(e *ast.SuperGetExpression) any <span class="cov8" title="1">{
+        if r.currentClass == NOT_CLASS </span><span class="cov0" title="0">{
+                panic(r.errors.ResolutionError(e.Keyword, "Can't use 'super' outside of a class."))</span>
+        } else<span class="cov8" title="1"> if r.currentClass != SUBCLASS </span><span class="cov0" title="0">{
+                panic(r.errors.ResolutionError(e.Keyword, "Can't use 'super' in a class with no superclass."))</span>
+        }
+        <span class="cov8" title="1">r.resolveLocal(e, e.Keyword)
+        return nil</span>
+}
+
+func (r *Resolver) VisitSuperSetExpression(e *ast.SuperSetExpression) any <span class="cov8" title="1">{
+        if r.currentClass == NOT_CLASS </span><span class="cov0" title="0">{
+                panic(r.errors.ResolutionError(e.Keyword, "Can't use 'super' outside of a class."))</span>
+        } else<span class="cov8" title="1"> if r.currentClass != SUBCLASS </span><span class="cov0" title="0">{
+                panic(r.errors.ResolutionError(e.Keyword, "Can't use 'super' in a class with no superclass."))</span>
+        }
+        <span class="cov8" title="1">r.resolveLocal(e, e.Keyword)
+        r.resolveExpression(e.Value)
+        return nil</span>
+}
+
+func (r *Resolver) VisitArrayExpression(e *ast.ArrayExpression) any <span class="cov8" title="1">{
+        for _, item := range e.Items </span><span class="cov8" title="1">{
+                r.resolveExpression(item)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (r *Resolver) VisitMapExpression(e *ast.MapExpression) any <span class="cov8" title="1">{
+        for i := range e.Keys </span><span class="cov8" title="1">{
+                r.resolveExpression(e.Keys[i])
+                r.resolveExpression(e.Values[i])
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (r *Resolver) VisitIndexedAssignmentExpression(e *ast.IndexedAssignmentExpression) any <span class="cov8" title="1">{
+        r.resolveExpression(e.Left)
+        r.resolveExpression(e.Value)
+        return nil
+}</span>
+
+func (r *Resolver) VisitSequenceExpression(e *ast.SequenceExpression) any <span class="cov8" title="1">{
+        for _, item := range e.Items </span><span class="cov8" title="1">{
+                r.resolveExpression(item)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (r *Resolver) VisitGroupedExpression(e *ast.GroupingExpression) any <span class="cov8" title="1">{
+        r.resolveExpression(e.Expr)
+        return nil
+}</span>
+
+func (r *Resolver) VisitLambdaExpression(e *ast.LambdaExpression) any <span class="cov8" title="1">{
+        r.resolveFunction(e.Function, FUNCTION)
+        return nil
+}</span>
+
+func (r *Resolver) VisitLiteralExpression(e *ast.LiteralExpression) any <span class="cov8" title="1">{
+        return nil
+}</span>
+
+func (r *Resolver) VisitLogicalExpression(e *ast.LogicalExpression) any <span class="cov8" title="1">{
+        r.resolveExpression(e.Left)
+        r.resolveExpression(e.Right)
+        return nil
+}</span>
+
+func (r *Resolver) VisitUnaryExpression(e *ast.UnaryExpression) any <span class="cov8" title="1">{
+        r.resolveExpression(e.Expr)
+        return nil
+}</span>
+
+func (r *Resolver) VisitVariableExpression(e *ast.VariableExpression) any <span class="cov8" title="1">{
+        if len(r.scopes) &gt; 0 </span><span class="cov8" title="1">{
+                if val, ok := r.peekScope()[e.Name.Lexeme]; ok &amp;&amp; val == false </span><span class="cov0" title="0">{
+                        // visiting declared but not yet defined variable is an error
+                        panic(r.errors.ResolutionError(e.Name, "Can't read local variable in its own initializer"))</span>
+                }
+        }
+
+        <span class="cov8" title="1">r.resolveLocal(e, e.Name)
+        return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package scanner
+
+import (
+        "strconv"
+
+        "github.com/hutcho66/glox/src/pkg/lox_error"
+        "github.com/hutcho66/glox/src/pkg/token"
+)
+
+type Scanner struct {
+        errors               *lox_error.LoxErrors
+        source               string
+        tokens               []token.Token
+        start, current, line int
+}
+
+// Public methods
+
+func NewScanner(source string, errors *lox_error.LoxErrors) *Scanner <span class="cov8" title="1">{
+        return &amp;Scanner{
+                errors:  errors,
+                source:  source,
+                tokens:  []token.Token{},
+                start:   0,
+                current: 0,
+                line:    1,
+        }
+}</span>
+
+func (s *Scanner) ScanTokens() []token.Token <span class="cov8" title="1">{
+        for !s.isAtEnd() </span><span class="cov8" title="1">{
+                s.start = s.current
+                s.scanToken()
+        }</span>
+
+        <span class="cov8" title="1">s.tokens = append(s.tokens, token.Token{Type: token.EOF, Lexeme: "", Literal: nil, Line: s.line})
+        return s.tokens</span>
+}
+
+// Private methods
+
+func (s *Scanner) scanToken() <span class="cov8" title="1">{
+        c := s.advance()
+        switch c </span>{
+        // Symbols
+        case '(':<span class="cov8" title="1">
+                s.addToken(token.LEFT_PAREN)</span>
+        case ')':<span class="cov8" title="1">
+                s.addToken(token.RIGHT_PAREN)</span>
+        case '{':<span class="cov8" title="1">
+                s.addToken(token.LEFT_BRACE)</span>
+        case '}':<span class="cov8" title="1">
+                s.addToken(token.RIGHT_BRACE)</span>
+        case '[':<span class="cov8" title="1">
+                s.addToken(token.LEFT_BRACKET)</span>
+        case ']':<span class="cov8" title="1">
+                s.addToken(token.RIGHT_BRACKET)</span>
+        case ',':<span class="cov8" title="1">
+                s.addToken(token.COMMA)</span>
+        case '.':<span class="cov8" title="1">
+                s.addToken(token.DOT)</span>
+        case '-':<span class="cov8" title="1">
+                s.addToken(token.MINUS)</span>
+        case '+':<span class="cov8" title="1">
+                s.addToken(token.PLUS)</span>
+        case ';':<span class="cov8" title="1">
+                s.addToken(token.SEMICOLON)</span>
+        case '*':<span class="cov8" title="1">
+                s.addToken(token.STAR)</span>
+        case '?':<span class="cov8" title="1">
+                s.addToken(token.QUESTION)</span>
+        case ':':<span class="cov8" title="1">
+                s.addToken(token.COLON)</span>
+        case '!':<span class="cov8" title="1">
+                s.addTokenConditional('=', token.BANG_EQUAL, token.BANG)</span>
+        case '=':<span class="cov8" title="1">
+                </span><span class="cov8" title="1">{
+                        if s.match('=') </span><span class="cov8" title="1">{
+                                s.addToken(token.EQUAL_EQUAL)
+                        }</span> else<span class="cov8" title="1"> if s.match('&gt;') </span><span class="cov8" title="1">{
+                                s.addToken(token.LAMBDA_ARROW)
+                        }</span> else<span class="cov8" title="1"> {
+                                s.addToken(token.EQUAL)
+                        }</span>
+                }
+        case '&lt;':<span class="cov8" title="1">
+                s.addTokenConditional('=', token.LESS_EQUAL, token.LESS)</span>
+        case '&gt;':<span class="cov8" title="1">
+                s.addTokenConditional('=', token.GREATER_EQUAL, token.GREATER)</span>
+        case '/':<span class="cov8" title="1">
+                </span><span class="cov8" title="1">{
+                        if s.match('/') </span><span class="cov8" title="1">{
+                                // Comment goes to the end of the line
+                                for s.peek() != '\n' &amp;&amp; !s.isAtEnd() </span><span class="cov8" title="1">{
+                                        s.advance()
+                                }</span>
+                        } else<span class="cov8" title="1"> {
+                                s.addToken(token.SLASH)
+                        }</span>
+                }
+
+        // Ignore whitespace
+        case ' ':<span class="cov8" title="1">
+                break</span>
+        case '\r':<span class="cov8" title="1">
+                break</span>
+        case '\t':<span class="cov8" title="1">
+                break</span>
+
+        // Newlines are a token
+        case '\n':<span class="cov8" title="1">
+                </span><span class="cov8" title="1">{
+                        s.addToken(token.NEW_LINE)
+                        s.line++
+                }</span>
+
+        // Literals
+        case '"':<span class="cov8" title="1">
+                s.string()</span>
+
+        default:<span class="cov8" title="1">
+                </span><span class="cov8" title="1">{
+                        if isDigit(c) </span><span class="cov8" title="1">{
+                                s.number()
+                        }</span> else<span class="cov8" title="1"> if isAlpha(c) </span><span class="cov8" title="1">{
+                                s.identifier()
+                        }</span> else<span class="cov8" title="1"> {
+                                s.errors.ScannerError(s.line, "Unexpected character.")
+                        }</span>
+                }
+        }
+}
+
+func (s *Scanner) string() <span class="cov8" title="1">{
+        // Advance until either EOF or closing quote, incrementing line count when necessary
+        for s.peek() != '"' &amp;&amp; !s.isAtEnd() </span><span class="cov8" title="1">{
+                if s.peek() == '\n' </span><span class="cov8" title="1">{
+                        s.line++
+                }</span>
+                <span class="cov8" title="1">s.advance()</span>
+        }
+
+        <span class="cov8" title="1">if s.isAtEnd() </span><span class="cov0" title="0">{
+                s.errors.ScannerError(s.line, "Unterminated string.")
+                return
+        }</span>
+
+        // consume closing quote
+        <span class="cov8" title="1">s.advance()
+
+        // trim quote symbols
+        value := s.source[s.start+1 : s.current-1]
+        s.addTokenWithLiteral(token.STRING, value)</span>
+}
+
+func (s *Scanner) number() <span class="cov8" title="1">{
+        for isDigit(s.peek()) </span><span class="cov8" title="1">{
+                s.advance()
+        }</span>
+
+        <span class="cov8" title="1">if s.peek() == '.' </span><span class="cov8" title="1">{
+                s.advance()
+
+                if s.isAtEnd() </span><span class="cov0" title="0">{
+                        s.errors.ScannerError(s.line, "Unterminated number literal.")
+                        return
+                }</span>
+
+                <span class="cov8" title="1">for isDigit(s.peek()) </span><span class="cov8" title="1">{
+                        s.advance()
+                }</span>
+        }
+
+        <span class="cov8" title="1">value, _ := strconv.ParseFloat(s.source[s.start:s.current], 64)
+        s.addTokenWithLiteral(token.NUMBER, value)</span>
+}
+
+func (s *Scanner) identifier() <span class="cov8" title="1">{
+        for isAlphaNumeric(s.peek()) </span><span class="cov8" title="1">{
+                s.advance()
+        }</span>
+
+        <span class="cov8" title="1">word := s.source[s.start:s.current]
+        s.addToken(token.LookupKeyword(word))</span>
+}
+
+func (s *Scanner) isAtEnd() bool <span class="cov8" title="1">{
+        return s.current &gt;= len(s.source)
+}</span>
+
+func (s *Scanner) match(expected byte) bool <span class="cov8" title="1">{
+        if s.isAtEnd() || s.source[s.current] != expected </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">s.current++
+        return true</span>
+}
+
+func (s *Scanner) peek() byte <span class="cov8" title="1">{
+        if s.isAtEnd() </span><span class="cov8" title="1">{
+                return '\x00'
+        }</span>
+        <span class="cov8" title="1">return s.source[s.current]</span>
+}
+
+func (s *Scanner) advance() byte <span class="cov8" title="1">{
+        ch := s.source[s.current]
+        s.current++
+        return ch
+}</span>
+
+func (s *Scanner) addToken(tokenType token.TokenType) <span class="cov8" title="1">{
+        s.addTokenWithLiteral(tokenType, nil)
+}</span>
+
+func (s *Scanner) addTokenConditional(expected byte, matchType, elseType token.TokenType) <span class="cov8" title="1">{
+        if s.match(expected) </span><span class="cov8" title="1">{
+                s.addToken(matchType)
+        }</span> else<span class="cov8" title="1"> {
+                s.addToken(elseType)
+        }</span>
+}
+
+func (s *Scanner) addTokenWithLiteral(tokenType token.TokenType, literal any) <span class="cov8" title="1">{
+        lexeme := s.source[s.start:s.current]
+        s.tokens = append(s.tokens, token.Token{Type: tokenType, Lexeme: lexeme, Literal: literal, Line: s.line})
+}</span>
+
+func isDigit(ch byte) bool <span class="cov8" title="1">{
+        return ch &gt;= '0' &amp;&amp; ch &lt;= '9'
+}</span>
+
+func isAlpha(ch byte) bool <span class="cov8" title="1">{
+        return (ch &gt;= 'a' &amp;&amp; ch &lt;= 'z') ||
+                (ch &gt;= 'A' &amp;&amp; ch &lt;= 'Z') ||
+                ch == '_'
+}</span>
+
+func isAlphaNumeric(ch byte) bool <span class="cov8" title="1">{
+        return isAlpha(ch) || isDigit(ch)
+}</span>
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">package token
+
+var keywords = map[string]TokenType{
+        "and":      AND,
+        "break":    BREAK,
+        "class":    CLASS,
+        "continue": CONTINUE,
+        "else":     ELSE,
+        "false":    FALSE,
+        "for":      FOR,
+        "fun":      FUN,
+        "get":      GET,
+        "if":       IF,
+        "nil":      NIL,
+        "of":       OF,
+        "or":       OR,
+        "return":   RETURN,
+        "set":      SET,
+        "static":   STATIC,
+        "super":    SUPER,
+        "this":     THIS,
+        "true":     TRUE,
+        "var":      VAR,
+        "while":    WHILE,
+}
+
+func LookupKeyword(word string) TokenType <span class="cov8" title="1">{
+        if tokenType, ok := keywords[word]; ok </span><span class="cov8" title="1">{
+                return tokenType
+        }</span>
+        <span class="cov8" title="1">return IDENTIFIER</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
